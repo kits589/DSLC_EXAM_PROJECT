@@ -1,0 +1,1275 @@
+{
+  "generated_at_utc": "2026-12-09T13:32:54.202663+00:00",
+  "random_seed": 7,
+  "access": "B35874_B36078",
+  "target": "is_broken",
+  "positive_class": "water point is non-functional",
+  "model_age_column": "age_at_report",
+  "deployment_age_column": "age_years",
+  "model_shipped": "with the interaction",
+  "split": {
+    "holdout_district_pct": 20.0,
+    "n_districts_total": 134,
+    "n_districts_holdout": 27,
+    "holdout_districts": [
+      "Agago",
+      "Bulambuli",
+      "Buvuma",
+      "Kaberamaido",
+      "Kakumiro",
+      "Kalangala",
+      "Kanungu",
+      "Karenga",
+      "Kassanda",
+      "Katakwi",
+      "Kayunga",
+      "Kiboga",
+      "Kisoro",
+      "Kotido",
+      "Kween",
+      "Kyankwanzi",
+      "Kyegegwa",
+      "Kyotera",
+      "Masindi",
+      "Mayuge",
+      "Mitooma",
+      "Mubende",
+      "Namutumba",
+      "Napak",
+      "Otuke",
+      "Tororo",
+      "Wakiso"
+    ],
+    "rows_train": 64987,
+    "rows_holdout": 12061,
+    "failure_rate_train_pct": 17.51,
+    "failure_rate_holdout_pct": 17.02
+  },
+  "design": {
+    "numeric": [
+      "age_at_report",
+      "age_missing",
+      "log_distance_to_city",
+      "log_distance_to_town",
+      "log_distance_to_primary",
+      "log_distance_to_tertiary",
+      "cluster_size_num",
+      "is_urban_flag"
+    ],
+    "categorical": {
+      "management_clean": [
+        "Community Management",
+        "Private Operator/Delegated Management",
+        "Other Institutional Management",
+        "Other"
+      ],
+      "supply_type": [
+        "Protected well",
+        "Hand pump",
+        "Rainwater harvesting",
+        "Piped tapstand",
+        "Piped kiosk"
+      ],
+      "fee_committee": [
+        "no_record",
+        "fee_committee"
+      ],
+      "clean_adm1": [
+        "Western",
+        "Northern",
+        "Eastern",
+        "Central"
+      ]
+    },
+    "reference_levels": {
+      "management_clean": "Community Management",
+      "supply_type": "Protected well",
+      "fee_committee": "no_record",
+      "clean_adm1": "Western"
+    },
+    "interaction": [
+      [
+        "management_clean",
+        "age_at_report"
+      ]
+    ],
+    "n_terms": 23
+  },
+  "family_justification": {
+    "outcome_values": [
+      0.0,
+      1.0
+    ],
+    "lpm_fitted_outside_unit_interval": 1750,
+    "lpm_fitted_negative": 1750,
+    "lpm_fitted_min": -0.1808,
+    "lpm_fitted_max": 0.7624,
+    "districts_with_100_plus_points": 100,
+    "district_failure_rate_min_pct": 4.18,
+    "district_failure_rate_max_pct": 43.09,
+    "variance_ratio_observed_to_binomial": 0.9887,
+    "variance_check": [
+      {
+        "bin": 0,
+        "mean_p": 0.04516,
+        "observed_var": 0.04236,
+        "binomial_var": 0.04302
+      },
+      {
+        "bin": 1,
+        "mean_p": 0.06566,
+        "observed_var": 0.06881,
+        "binomial_var": 0.06133
+      },
+      {
+        "bin": 2,
+        "mean_p": 0.08454,
+        "observed_var": 0.07749,
+        "binomial_var": 0.07735
+      },
+      {
+        "bin": 3,
+        "mean_p": 0.11016,
+        "observed_var": 0.09576,
+        "binomial_var": 0.09797
+      },
+      {
+        "bin": 4,
+        "mean_p": 0.1424,
+        "observed_var": 0.1211,
+        "binomial_var": 0.12198
+      },
+      {
+        "bin": 5,
+        "mean_p": 0.17683,
+        "observed_var": 0.13404,
+        "binomial_var": 0.14549
+      },
+      {
+        "bin": 6,
+        "mean_p": 0.20519,
+        "observed_var": 0.15565,
+        "binomial_var": 0.16302
+      },
+      {
+        "bin": 7,
+        "mean_p": 0.24113,
+        "observed_var": 0.1798,
+        "binomial_var": 0.18284
+      },
+      {
+        "bin": 8,
+        "mean_p": 0.29176,
+        "observed_var": 0.21826,
+        "binomial_var": 0.20632
+      },
+      {
+        "bin": 9,
+        "mean_p": 0.38829,
+        "observed_var": 0.23808,
+        "binomial_var": 0.23292
+      }
+    ],
+    "aic_logit": 55369.0,
+    "aic_probit": 55382.1,
+    "logit_probit_fitted_correlation": 0.998874
+  },
+  "interaction": {
+    "interaction": "management_clean x age_at_report",
+    "reference_level": "Community Management",
+    "lr_chi2": 89.014,
+    "lr_df": 3,
+    "lr_p": 3.567953059895925e-19,
+    "lr_caveat": "assumes independent observations, which these are not; reported for completeness, not as the verdict",
+    "cluster_robust_joint_wald_p": 1.6549040715405836e-09,
+    "deciding_test": "cluster-robust joint Wald",
+    "aic_main": 55452.0,
+    "aic_interaction": 55369.0,
+    "aic_delta": -83.0,
+    "verdict": "retained",
+    "baseline_age_odds_ratio": 1.02388,
+    "terms": [
+      {
+        "term": "management_clean[Private Operator/Delegated Management]:age_at_report",
+        "coefficient": 0.04023,
+        "odds_ratio": 1.04105,
+        "se_naive": 0.00466,
+        "se_cluster_robust": 0.00822,
+        "p_value": 0.0,
+        "or_ci_low": 1.0244,
+        "or_ci_high": 1.05796,
+        "se_inflation": 1.76508
+      },
+      {
+        "term": "management_clean[Other Institutional Management]:age_at_report",
+        "coefficient": -0.01127,
+        "odds_ratio": 0.9888,
+        "se_naive": 0.00335,
+        "se_cluster_robust": 0.00687,
+        "p_value": 0.10099,
+        "or_ci_low": 0.97557,
+        "or_ci_high": 1.0022,
+        "se_inflation": 2.05141
+      },
+      {
+        "term": "management_clean[Other]:age_at_report",
+        "coefficient": 0.0024,
+        "odds_ratio": 1.0024,
+        "se_naive": 0.00789,
+        "se_cluster_robust": 0.01089,
+        "p_value": 0.82575,
+        "or_ci_low": 0.98123,
+        "or_ci_high": 1.02403,
+        "se_inflation": 1.37953
+      }
+    ]
+  },
+  "diagnostics": {
+    "binned_residuals": {
+      "n_bins": 20,
+      "n_outside_2se": 7,
+      "worst_bin": {
+        "mean_p": 0.30728,
+        "mean_y": 0.35796,
+        "n": 3249,
+        "residual": 0.05068
+      },
+      "hosmer_lemeshow_chi2": 124.953,
+      "hosmer_lemeshow_df": 18,
+      "hosmer_lemeshow_p": 4.8454286296099226e-18,
+      "why_binned": "raw residuals from a binary outcome are 1-p or -p by construction and carry no information about fit",
+      "table": [
+        {
+          "bin": 0,
+          "n": 3250,
+          "mean_p": 0.03761,
+          "mean_y": 0.03385,
+          "residual": -0.00376,
+          "se": 0.00334,
+          "outside_2se": false
+        },
+        {
+          "bin": 1,
+          "n": 3249,
+          "mean_p": 0.05271,
+          "mean_y": 0.05479,
+          "residual": 0.00208,
+          "se": 0.00392,
+          "outside_2se": false
+        },
+        {
+          "bin": 2,
+          "n": 3249,
+          "mean_p": 0.06195,
+          "mean_y": 0.07356,
+          "residual": 0.01161,
+          "se": 0.00423,
+          "outside_2se": true
+        },
+        {
+          "bin": 3,
+          "n": 3250,
+          "mean_p": 0.06937,
+          "mean_y": 0.07508,
+          "residual": 0.00571,
+          "se": 0.00446,
+          "outside_2se": false
+        },
+        {
+          "bin": 4,
+          "n": 3249,
+          "mean_p": 0.07882,
+          "mean_y": 0.08649,
+          "residual": 0.00767,
+          "se": 0.00473,
+          "outside_2se": false
+        },
+        {
+          "bin": 5,
+          "n": 3249,
+          "mean_p": 0.09027,
+          "mean_y": 0.08279,
+          "residual": -0.00747,
+          "se": 0.00503,
+          "outside_2se": false
+        },
+        {
+          "bin": 6,
+          "n": 3250,
+          "mean_p": 0.10374,
+          "mean_y": 0.09846,
+          "residual": -0.00528,
+          "se": 0.00535,
+          "outside_2se": false
+        },
+        {
+          "bin": 7,
+          "n": 3249,
+          "mean_p": 0.11658,
+          "mean_y": 0.11604,
+          "residual": -0.00055,
+          "se": 0.00563,
+          "outside_2se": false
+        },
+        {
+          "bin": 8,
+          "n": 3249,
+          "mean_p": 0.13177,
+          "mean_y": 0.12773,
+          "residual": -0.00404,
+          "se": 0.00593,
+          "outside_2se": false
+        },
+        {
+          "bin": 9,
+          "n": 3250,
+          "mean_p": 0.15304,
+          "mean_y": 0.15415,
+          "residual": 0.00112,
+          "se": 0.00632,
+          "outside_2se": false
+        },
+        {
+          "bin": 10,
+          "n": 3249,
+          "mean_p": 0.1698,
+          "mean_y": 0.14651,
+          "residual": -0.02329,
+          "se": 0.00659,
+          "outside_2se": true
+        },
+        {
+          "bin": 11,
+          "n": 3249,
+          "mean_p": 0.18386,
+          "mean_y": 0.17236,
+          "residual": -0.0115,
+          "se": 0.0068,
+          "outside_2se": false
+        },
+        {
+          "bin": 12,
+          "n": 3249,
+          "mean_p": 0.19779,
+          "mean_y": 0.19483,
+          "residual": -0.00296,
+          "se": 0.00699,
+          "outside_2se": false
+        },
+        {
+          "bin": 13,
+          "n": 3250,
+          "mean_p": 0.2126,
+          "mean_y": 0.19077,
+          "residual": -0.02183,
+          "se": 0.00718,
+          "outside_2se": true
+        },
+        {
+          "bin": 14,
+          "n": 3249,
+          "mean_p": 0.23062,
+          "mean_y": 0.21545,
+          "residual": -0.01517,
+          "se": 0.00739,
+          "outside_2se": true
+        },
+        {
+          "bin": 15,
+          "n": 3249,
+          "mean_p": 0.25163,
+          "mean_y": 0.25454,
+          "residual": 0.00291,
+          "se": 0.00761,
+          "outside_2se": false
+        },
+        {
+          "bin": 16,
+          "n": 3250,
+          "mean_p": 0.27624,
+          "mean_y": 0.28554,
+          "residual": 0.0093,
+          "se": 0.00784,
+          "outside_2se": false
+        },
+        {
+          "bin": 17,
+          "n": 3249,
+          "mean_p": 0.30728,
+          "mean_y": 0.35796,
+          "residual": 0.05068,
+          "se": 0.00809,
+          "outside_2se": true
+        },
+        {
+          "bin": 18,
+          "n": 3249,
+          "mean_p": 0.3414,
+          "mean_y": 0.38073,
+          "residual": 0.03934,
+          "se": 0.00832,
+          "outside_2se": true
+        },
+        {
+          "bin": 19,
+          "n": 3250,
+          "mean_p": 0.43517,
+          "mean_y": 0.40062,
+          "residual": -0.03455,
+          "se": 0.0087,
+          "outside_2se": true
+        }
+      ]
+    },
+    "vif_top5": {
+      "supply_type[Rainwater harvesting]": 2.2,
+      "management_clean[Private Operator/Delegated Management]": 1.8,
+      "supply_type[Hand pump]": 1.79,
+      "clean_adm1[Eastern]": 1.59,
+      "supply_type[Piped tapstand]": 1.57
+    },
+    "collinearity_fix": {
+      "superseded_specification": [
+        "water_tech_clean",
+        "water_source_clean"
+      ],
+      "shipped_specification": [
+        "supply_type"
+      ],
+      "max_vif_superseded": 318.6,
+      "max_vif_shipped": 2.2,
+      "widest_interval_superseded": {
+        "term": "water_source_clean[Borehole/Tubewell]",
+        "odds_ratio": 0.2382,
+        "ci": [
+          0.0928,
+          0.6115
+        ],
+        "ci_width_ratio": 6.6
+      },
+      "widest_interval_shipped": {
+        "term": "supply_type[Rainwater harvesting]",
+        "odds_ratio": 1.2038,
+        "ci": [
+          0.703,
+          2.0611
+        ],
+        "ci_width_ratio": 2.9
+      },
+      "aic_superseded": 55354.8,
+      "aic_shipped": 55369.0,
+      "holdout_pr_auc_superseded": 0.31152,
+      "holdout_pr_auc_shipped": 0.3116,
+      "holdout_pr_auc_delta_pct": 0.03,
+      "what_it_bought": "interpretability rather than accuracy: the two specifications predict almost identically, and only one of them yields coefficients a water officer can read"
+    },
+    "separation_terms": [],
+    "residual_icc_district": 0.02434,
+    "residual_icc_subcounty": 0.02855,
+    "cluster_influence": {
+      "term": "management_clean[Private Operator/Delegated Management]",
+      "odds_ratio_full_sample": 0.33396,
+      "districts_tested": 10,
+      "max_abs_pct_change": 10.23,
+      "most_influential_district": "Isingiro",
+      "moves": [
+        {
+          "district": "Kasese",
+          "rows_dropped": 3167,
+          "odds_ratio": 0.34022,
+          "pct_change": 1.87
+        },
+        {
+          "district": "Rukungiri",
+          "rows_dropped": 3075,
+          "odds_ratio": 0.32238,
+          "pct_change": -3.47
+        },
+        {
+          "district": "Ntungamo",
+          "rows_dropped": 2696,
+          "odds_ratio": 0.34334,
+          "pct_change": 2.81
+        },
+        {
+          "district": "Isingiro",
+          "rows_dropped": 2131,
+          "odds_ratio": 0.29979,
+          "pct_change": -10.23
+        },
+        {
+          "district": "Arua",
+          "rows_dropped": 1914,
+          "odds_ratio": 0.3341,
+          "pct_change": 0.04
+        },
+        {
+          "district": "Rwampara",
+          "rows_dropped": 1863,
+          "odds_ratio": 0.34929,
+          "pct_change": 4.59
+        },
+        {
+          "district": "Sheema",
+          "rows_dropped": 1444,
+          "odds_ratio": 0.33477,
+          "pct_change": 0.24
+        },
+        {
+          "district": "Mbarara",
+          "rows_dropped": 1335,
+          "odds_ratio": 0.35321,
+          "pct_change": 5.77
+        },
+        {
+          "district": "Mukono",
+          "rows_dropped": 1316,
+          "odds_ratio": 0.32472,
+          "pct_change": -2.77
+        },
+        {
+          "district": "Zombo",
+          "rows_dropped": 1189,
+          "odds_ratio": 0.33914,
+          "pct_change": 1.55
+        }
+      ]
+    },
+    "se_inflation_median": 2.9602,
+    "se_inflation_max": 6.9082,
+    "n_clusters": 107,
+    "converged": true
+  },
+  "leakage": {
+    "target_leakage": {
+      "barred_columns_in_design": [],
+      "columns_above_corr_threshold": [],
+      "max_abs_corr_term": "fee_committee[fee_committee]",
+      "max_abs_corr": 0.1581
+    },
+    "availability_leakage": {
+      "variable": "report_year (survey vintage)",
+      "holdout_pr_auc_predictive": 0.3116,
+      "holdout_pr_auc_with_survey_vintage": 0.33759,
+      "relative_gain_pct": 8.34,
+      "decision": "used in the explanatory model only; the deployed model never sees it, because an unsurveyed point has no report date"
+    },
+    "spatial_leakage": {
+      "holdout_pr_auc_random_split": 0.31822,
+      "holdout_pr_auc_district_split": 0.3116,
+      "optimism_pct": 2.12
+    },
+    "aggregate_leakage": {
+      "measured_on": "hold-out rows only, so both scores answer one question",
+      "pr_auc_rate_from_holdout_own_outcomes": 0.23952,
+      "pr_auc_honest_fallback_constant": 0.17022,
+      "optimism_pct": 40.72,
+      "holdout_districts": 27,
+      "holdout_districts_without_a_training_rate": 27,
+      "decision": "not built at all. Under a whole-district hold-out a district failure rate is not merely optimistic, it is undefined for every row that matters, which is a stronger reason to leave it out than optimism is"
+    }
+  },
+  "validation_design": {
+    "grouped_cv_by_district": {
+      "scores": [
+        0.29622,
+        0.28915,
+        0.3494,
+        0.26982,
+        0.34378
+      ],
+      "mean": 0.30967,
+      "sd": 0.0314
+    },
+    "random_kfold_on_rows": {
+      "scores": [
+        0.32569,
+        0.32567,
+        0.32432,
+        0.31135,
+        0.32523
+      ],
+      "mean": 0.32245,
+      "sd": 0.00557
+    },
+    "optimism_pct": 4.13,
+    "sd_ratio_grouped_to_random": 5.63
+  },
+  "uncertainty": {
+    "cluster_bootstrap": {
+      "n_replicates_requested": 300,
+      "n_replicates_used": 300,
+      "n_failed": 0,
+      "resampling_unit": "whole clean_adm2 (district)",
+      "n_clusters_per_replicate": 107,
+      "intervals": {
+        "const": {
+          "or_ci_low": 0.01714,
+          "or_ci_high": 0.21055,
+          "bootstrap_se": 0.71293
+        },
+        "age_at_report": {
+          "or_ci_low": 1.02044,
+          "or_ci_high": 1.02828,
+          "bootstrap_se": 0.00189
+        },
+        "age_missing": {
+          "or_ci_low": 1.05982,
+          "or_ci_high": 1.4099,
+          "bootstrap_se": 0.07562
+        },
+        "log_distance_to_city": {
+          "or_ci_low": 1.02289,
+          "or_ci_high": 1.26786,
+          "bootstrap_se": 0.05629
+        },
+        "log_distance_to_town": {
+          "or_ci_low": 0.97312,
+          "or_ci_high": 1.10885,
+          "bootstrap_se": 0.03541
+        },
+        "log_distance_to_primary": {
+          "or_ci_low": 0.92343,
+          "or_ci_high": 0.99751,
+          "bootstrap_se": 0.02
+        },
+        "log_distance_to_tertiary": {
+          "or_ci_low": 0.94129,
+          "or_ci_high": 1.00825,
+          "bootstrap_se": 0.01648
+        },
+        "cluster_size_num": {
+          "or_ci_low": 0.83402,
+          "or_ci_high": 1.20197,
+          "bootstrap_se": 0.09338
+        },
+        "is_urban_flag": {
+          "or_ci_low": 0.46755,
+          "or_ci_high": 1.09113,
+          "bootstrap_se": 0.22465
+        },
+        "management_clean[Private Operator/Delegated Management]": {
+          "or_ci_low": 0.22936,
+          "or_ci_high": 0.44686,
+          "bootstrap_se": 0.17428
+        },
+        "management_clean[Other Institutional Management]": {
+          "or_ci_low": 0.98504,
+          "or_ci_high": 1.77192,
+          "bootstrap_se": 0.15159
+        },
+        "management_clean[Other]": {
+          "or_ci_low": 1.10017,
+          "or_ci_high": 2.15935,
+          "bootstrap_se": 0.18543
+        },
+        "supply_type[Hand pump]": {
+          "or_ci_low": 1.47013,
+          "or_ci_high": 2.13752,
+          "bootstrap_se": 0.10493
+        },
+        "supply_type[Rainwater harvesting]": {
+          "or_ci_low": 0.74741,
+          "or_ci_high": 2.2313,
+          "bootstrap_se": 0.29076
+        },
+        "supply_type[Piped tapstand]": {
+          "or_ci_low": 1.48475,
+          "or_ci_high": 2.26758,
+          "bootstrap_se": 0.1051
+        },
+        "supply_type[Piped kiosk]": {
+          "or_ci_low": 0.75143,
+          "or_ci_high": 1.715,
+          "bootstrap_se": 0.21099
+        },
+        "fee_committee[fee_committee]": {
+          "or_ci_low": 0.23658,
+          "or_ci_high": 0.33246,
+          "bootstrap_se": 0.09376
+        },
+        "clean_adm1[Northern]": {
+          "or_ci_low": 1.12489,
+          "or_ci_high": 1.85366,
+          "bootstrap_se": 0.12668
+        },
+        "clean_adm1[Eastern]": {
+          "or_ci_low": 0.61198,
+          "or_ci_high": 1.02496,
+          "bootstrap_se": 0.13791
+        },
+        "clean_adm1[Central]": {
+          "or_ci_low": 1.17893,
+          "or_ci_high": 2.33926,
+          "bootstrap_se": 0.17768
+        },
+        "management_clean[Private Operator/Delegated Management]:age_at_report": {
+          "or_ci_low": 1.02262,
+          "or_ci_high": 1.05736,
+          "bootstrap_se": 0.00847
+        },
+        "management_clean[Other Institutional Management]:age_at_report": {
+          "or_ci_low": 0.97652,
+          "or_ci_high": 1.00145,
+          "bootstrap_se": 0.00691
+        },
+        "management_clean[Other]:age_at_report": {
+          "or_ci_low": 0.98355,
+          "or_ci_high": 1.02457,
+          "bootstrap_se": 0.0108
+        }
+      }
+    },
+    "wald_vs_bootstrap": [
+      {
+        "term": "age_at_report",
+        "odds_ratio": 1.0239,
+        "wald_ci": [
+          1.02,
+          1.0278
+        ],
+        "cluster_bootstrap_ci": [
+          1.02044,
+          1.02828
+        ]
+      },
+      {
+        "term": "management_clean[Private Operator/Delegated Management]",
+        "odds_ratio": 0.334,
+        "wald_ci": [
+          0.2439,
+          0.4573
+        ],
+        "cluster_bootstrap_ci": [
+          0.22936,
+          0.44686
+        ]
+      },
+      {
+        "term": "management_clean[Private Operator/Delegated Management]:age_at_report",
+        "odds_ratio": 1.041,
+        "wald_ci": [
+          1.0244,
+          1.058
+        ],
+        "cluster_bootstrap_ci": [
+          1.02262,
+          1.05736
+        ]
+      }
+    ]
+  },
+  "sensitivity": {
+    "note": "sensitivity = assumptions varied. See train_ml.py for ablation (information removed), feature importance (contribution ranked within a fitted model) and explainability (how one prediction was formed). The four answer different questions and are not interchangeable.",
+    "variants": [
+      {
+        "variant": "AS SPECIFIED (reference)",
+        "assumption_changed": "none",
+        "n_rows": 64987,
+        "effect_measure": "odds ratio",
+        "tracked_term_present": true,
+        "effect_private_operator": 0.334,
+        "p_private_operator": 8.001743727967348e-12,
+        "interaction_joint_p": 1.6549040715405836e-09,
+        "holdout_pr_auc": 0.3116,
+        "pr_auc_vs_reference_pct": 0.0,
+        "effect_vs_reference_pct": 0.0
+      },
+      {
+        "variant": "age from 2026, not the survey date",
+        "assumption_changed": "age-at-observation replaced by age-today",
+        "n_rows": 64987,
+        "effect_measure": "odds ratio",
+        "tracked_term_present": true,
+        "effect_private_operator": 0.3382,
+        "p_private_operator": 1.5332927532585285e-11,
+        "interaction_joint_p": 9.114114087092008e-12,
+        "holdout_pr_auc": 0.31425,
+        "pr_auc_vs_reference_pct": 0.85,
+        "effect_vs_reference_pct": 1.26
+      },
+      {
+        "variant": "probit link instead of logit",
+        "assumption_changed": "link function",
+        "n_rows": 64987,
+        "effect_measure": "exp(probit coefficient), NOT an odds ratio",
+        "tracked_term_present": true,
+        "effect_private_operator": 0.5581,
+        "p_private_operator": 9.366037375743177e-12,
+        "interaction_joint_p": 1.0994245964173328e-09,
+        "holdout_pr_auc": 0.30979,
+        "pr_auc_vs_reference_pct": -0.58,
+        "effect_vs_reference_pct": 67.09
+      },
+      {
+        "variant": "complete cases only (age recorded)",
+        "assumption_changed": "missing-data strategy",
+        "n_rows": 60936,
+        "effect_measure": "odds ratio",
+        "tracked_term_present": true,
+        "effect_private_operator": 0.3225,
+        "p_private_operator": 2.321848905058251e-12,
+        "interaction_joint_p": 1.5598729847423712e-09,
+        "holdout_pr_auc": 0.30784,
+        "pr_auc_vs_reference_pct": -1.21,
+        "effect_vs_reference_pct": -3.44
+      },
+      {
+        "variant": "only rows with a recorded technology",
+        "assumption_changed": "whether unrecorded categories are usable data",
+        "n_rows": 32478,
+        "effect_measure": "odds ratio",
+        "tracked_term_present": true,
+        "effect_private_operator": 0.4618,
+        "p_private_operator": 4.067028190278754e-06,
+        "interaction_joint_p": 0.6031169408368489,
+        "holdout_pr_auc": 0.28837,
+        "pr_auc_vs_reference_pct": -7.45,
+        "effect_vs_reference_pct": 38.26
+      },
+      {
+        "variant": "no region fixed effects",
+        "assumption_changed": "geographic controls",
+        "n_rows": 64987,
+        "effect_measure": "odds ratio",
+        "tracked_term_present": true,
+        "effect_private_operator": 0.3721,
+        "p_private_operator": 1.2372178993303483e-07,
+        "interaction_joint_p": 2.267854422791133e-08,
+        "holdout_pr_auc": 0.30158,
+        "pr_auc_vs_reference_pct": -3.22,
+        "effect_vs_reference_pct": 11.41
+      },
+      {
+        "variant": "clustering at sub-county",
+        "assumption_changed": "definition of the dependence unit",
+        "n_rows": 64987,
+        "effect_measure": "odds ratio",
+        "tracked_term_present": true,
+        "effect_private_operator": 0.334,
+        "p_private_operator": 9.792547511993656e-15,
+        "interaction_joint_p": 1.8965650087543707e-08,
+        "holdout_pr_auc": 0.3116,
+        "pr_auc_vs_reference_pct": -0.0,
+        "effect_vs_reference_pct": -0.01
+      },
+      {
+        "variant": "rare-level floor 200 -> 1000",
+        "assumption_changed": "category pooling rule",
+        "n_rows": 64987,
+        "effect_measure": "odds ratio",
+        "tracked_term_present": true,
+        "effect_private_operator": 0.3306,
+        "p_private_operator": 1.7908941567317932e-12,
+        "interaction_joint_p": 4.0094425191921435e-10,
+        "holdout_pr_auc": 0.31416,
+        "pr_auc_vs_reference_pct": 0.82,
+        "effect_vs_reference_pct": -1.02
+      },
+      {
+        "variant": "without the 4 largest districts",
+        "assumption_changed": "influential clusters",
+        "n_rows": 53918,
+        "effect_measure": "odds ratio",
+        "tracked_term_present": true,
+        "effect_private_operator": 0.2968,
+        "p_private_operator": 5.630741186894242e-11,
+        "interaction_joint_p": 2.0475467776135562e-07,
+        "holdout_pr_auc": 0.29856,
+        "pr_auc_vs_reference_pct": -4.19,
+        "effect_vs_reference_pct": -11.13
+      },
+      {
+        "variant": "technology + source as two variables",
+        "assumption_changed": "parameterisation rejected by the VIF diagnostic",
+        "n_rows": 64987,
+        "effect_measure": "odds ratio",
+        "tracked_term_present": true,
+        "effect_private_operator": 0.3338,
+        "p_private_operator": 7.254934688720099e-12,
+        "interaction_joint_p": 1.8033156716459811e-09,
+        "holdout_pr_auc": 0.31152,
+        "pr_auc_vs_reference_pct": -0.03,
+        "effect_vs_reference_pct": -0.06
+      }
+    ],
+    "variants_excluded_tracked_term_absent": 0,
+    "management_effect_sign_stable": true,
+    "management_effect_significance_stable": true,
+    "interaction_verdict_stable": false,
+    "variants_where_interaction_verdict_flips": [
+      "only rows with a recorded technology"
+    ],
+    "odds_ratio_range": [
+      0.2968,
+      0.4618
+    ],
+    "age_alignment_variant": {
+      "effect_vs_reference_pct": 1.26,
+      "pr_auc_vs_reference_pct": 0.85,
+      "reading": "nearly inert for a linear age term, as a near-constant shift must be; the fix buys interpretation, and it matters for the non-linear age effects the tree models in train_ml.py fit implicitly"
+    },
+    "largest_pr_auc_move": {
+      "variant": "only rows with a recorded technology",
+      "pct": -7.45
+    }
+  },
+  "target_definition": {
+    "primary_target": "is_broken",
+    "alternative_target": "is_broken_or_unused",
+    "why_not_in_the_sensitivity_table": "changing the outcome changes the prevalence, and PR-AUC is bounded below by prevalence, so the two are not comparable on it",
+    "prevalence_primary_pct": 17.51,
+    "prevalence_alternative_pct": 19.99,
+    "management_or_primary": 0.334,
+    "management_or_alternative": 0.3699,
+    "ranking_spearman": 0.99343,
+    "worklist_jaccard_overlap_at_capacity": 0.84429,
+    "n_selected_primary": 1220,
+    "n_selected_alternative": 1220
+  },
+  "evaluation": {
+    "holdout_rows": 12061,
+    "holdout_prevalence_pct": 17.02,
+    "scoreboard": [
+      {
+        "model": "majority class (all functional)",
+        "pr_auc": 0.17022,
+        "roc_auc": 0.5,
+        "brier": 0.14124,
+        "recall_at_capacity": {
+          "recall_pct": 0.0,
+          "precision_pct": 0.0
+        },
+        "note": "the PR-AUC of a constant score IS the prevalence; accuracy 82.98% with recall 0%"
+      },
+      {
+        "model": "oldest first (no model)",
+        "pr_auc": 0.21753,
+        "roc_auc": 0.58724,
+        "recall_at_capacity": {
+          "capacity_pct": 10.0,
+          "n_visited": 1220,
+          "n_broken_found": 298,
+          "n_broken_total": 2053,
+          "precision_pct": 24.43,
+          "recall_pct": 14.52
+        }
+      },
+      {
+        "model": "district base rate only",
+        "pr_auc": 0.23952,
+        "roc_auc": 0.6256,
+        "brier": 0.13699,
+        "log_loss": 0.44136,
+        "recall_at_capacity": {
+          "capacity_pct": 10.0,
+          "n_visited": 1220,
+          "n_broken_found": 177,
+          "n_broken_total": 2053,
+          "precision_pct": 14.51,
+          "recall_pct": 8.62
+        }
+      },
+      {
+        "model": "binomial GLM",
+        "pr_auc": 0.3116,
+        "roc_auc": 0.6875,
+        "brier": 0.132,
+        "log_loss": 0.42571,
+        "recall_at_capacity": {
+          "capacity_pct": 10.0,
+          "n_visited": 1220,
+          "n_broken_found": 443,
+          "n_broken_total": 2053,
+          "precision_pct": 36.31,
+          "recall_pct": 21.58
+        }
+      }
+    ],
+    "cost_sensitive_threshold": {
+      "cost_ratio_fn_to_fp": 5.0,
+      "optimal_threshold": 0.185,
+      "cost_at_optimal": 7002.0,
+      "cost_at_half": 10027.0,
+      "cost_saved_vs_half_pct": 30.17,
+      "precision_at_optimal_pct": 27.76,
+      "recall_at_optimal_pct": 66.29,
+      "share_flagged_pct": 40.65
+    },
+    "capacity_operating_point": {
+      "capacity_pct": 10.0,
+      "n_visited": 1220,
+      "n_broken_found": 443,
+      "n_broken_total": 2053,
+      "precision_pct": 36.31,
+      "recall_pct": 21.58
+    },
+    "lift_over_prevalence": 2.133,
+    "pr_auc_over_prevalence": 1.831,
+    "beats_oldest_first_pr_auc_pct": 43.24
+  },
+  "coefficients": [
+    {
+      "term": "const",
+      "coefficient": -2.804129,
+      "odds_ratio": 0.060559,
+      "se_naive": 0.222003,
+      "se_cluster_robust": 0.69486,
+      "p_value": 5.4e-05,
+      "or_ci_low": 0.015514,
+      "or_ci_high": 0.2364,
+      "se_inflation": 3.129956
+    },
+    {
+      "term": "age_at_report",
+      "coefficient": 0.023598,
+      "odds_ratio": 1.023879,
+      "se_naive": 0.001185,
+      "se_cluster_robust": 0.001939,
+      "p_value": 0.0,
+      "or_ci_low": 1.019995,
+      "or_ci_high": 1.027778,
+      "se_inflation": 1.636074
+    },
+    {
+      "term": "age_missing",
+      "coefficient": 0.203278,
+      "odds_ratio": 1.225413,
+      "se_naive": 0.042041,
+      "se_cluster_robust": 0.071148,
+      "p_value": 0.004275,
+      "or_ci_low": 1.065912,
+      "or_ci_high": 1.408781,
+      "se_inflation": 1.69236
+    },
+    {
+      "term": "log_distance_to_city",
+      "coefficient": 0.142098,
+      "odds_ratio": 1.15269,
+      "se_naive": 0.015845,
+      "se_cluster_robust": 0.054213,
+      "p_value": 0.008765,
+      "or_ci_low": 1.036492,
+      "or_ci_high": 1.281914,
+      "se_inflation": 3.421441
+    },
+    {
+      "term": "log_distance_to_town",
+      "coefficient": 0.032597,
+      "odds_ratio": 1.033134,
+      "se_naive": 0.011966,
+      "se_cluster_robust": 0.035423,
+      "p_value": 0.357459,
+      "or_ci_low": 0.963839,
+      "or_ci_high": 1.10741,
+      "se_inflation": 2.960247
+    },
+    {
+      "term": "log_distance_to_primary",
+      "coefficient": -0.04515,
+      "odds_ratio": 0.955854,
+      "se_naive": 0.007419,
+      "se_cluster_robust": 0.021193,
+      "p_value": 0.033137,
+      "or_ci_low": 0.916963,
+      "or_ci_high": 0.996394,
+      "se_inflation": 2.856462
+    },
+    {
+      "term": "log_distance_to_tertiary",
+      "coefficient": -0.0264,
+      "odds_ratio": 0.973946,
+      "se_naive": 0.006976,
+      "se_cluster_robust": 0.017169,
+      "p_value": 0.124144,
+      "or_ci_low": 0.941717,
+      "or_ci_high": 1.007278,
+      "se_inflation": 2.461166
+    },
+    {
+      "term": "cluster_size_num",
+      "coefficient": 0.014468,
+      "odds_ratio": 1.014574,
+      "se_naive": 0.065022,
+      "se_cluster_robust": 0.092991,
+      "p_value": 0.876356,
+      "or_ci_low": 0.845532,
+      "or_ci_high": 1.217411,
+      "se_inflation": 1.430137
+    },
+    {
+      "term": "is_urban_flag",
+      "coefficient": -0.251194,
+      "odds_ratio": 0.777872,
+      "se_naive": 0.113078,
+      "se_cluster_robust": 0.208599,
+      "p_value": 0.228514,
+      "or_ci_low": 0.516831,
+      "or_ci_high": 1.170759,
+      "se_inflation": 1.844733
+    },
+    {
+      "term": "management_clean[Private Operator/Delegated Management]",
+      "coefficient": -1.09674,
+      "odds_ratio": 0.333958,
+      "se_naive": 0.048856,
+      "se_cluster_robust": 0.160377,
+      "p_value": 0.0,
+      "or_ci_low": 0.243881,
+      "or_ci_high": 0.457304,
+      "se_inflation": 3.282636
+    },
+    {
+      "term": "management_clean[Other Institutional Management]",
+      "coefficient": 0.315621,
+      "odds_ratio": 1.371111,
+      "se_naive": 0.035544,
+      "se_cluster_robust": 0.148856,
+      "p_value": 0.033979,
+      "or_ci_low": 1.024157,
+      "or_ci_high": 1.835603,
+      "se_inflation": 4.187943
+    },
+    {
+      "term": "management_clean[Other]",
+      "coefficient": 0.405855,
+      "odds_ratio": 1.500585,
+      "se_naive": 0.104894,
+      "se_cluster_robust": 0.182788,
+      "p_value": 0.026394,
+      "or_ci_low": 1.048749,
+      "or_ci_high": 2.147088,
+      "se_inflation": 1.742587
+    },
+    {
+      "term": "supply_type[Hand pump]",
+      "coefficient": 0.54622,
+      "odds_ratio": 1.726713,
+      "se_naive": 0.030842,
+      "se_cluster_robust": 0.112941,
+      "p_value": 1e-06,
+      "or_ci_low": 1.383835,
+      "or_ci_high": 2.154548,
+      "se_inflation": 3.661947
+    },
+    {
+      "term": "supply_type[Rainwater harvesting]",
+      "coefficient": 0.185458,
+      "odds_ratio": 1.20377,
+      "se_naive": 0.039719,
+      "se_cluster_robust": 0.274387,
+      "p_value": 0.499104,
+      "or_ci_low": 0.703048,
+      "or_ci_high": 2.061114,
+      "se_inflation": 6.908245
+    },
+    {
+      "term": "supply_type[Piped tapstand]",
+      "coefficient": 0.587352,
+      "odds_ratio": 1.799217,
+      "se_naive": 0.034625,
+      "se_cluster_robust": 0.103356,
+      "p_value": 0.0,
+      "or_ci_low": 1.469287,
+      "or_ci_high": 2.203233,
+      "se_inflation": 2.985054
+    },
+    {
+      "term": "supply_type[Piped kiosk]",
+      "coefficient": 0.035023,
+      "odds_ratio": 1.035643,
+      "se_naive": 0.126354,
+      "se_cluster_robust": 0.205959,
+      "p_value": 0.864974,
+      "or_ci_low": 0.691667,
+      "or_ci_high": 1.550682,
+      "se_inflation": 1.63002
+    },
+    {
+      "term": "fee_committee[fee_committee]",
+      "coefficient": -1.252564,
+      "odds_ratio": 0.285771,
+      "se_naive": 0.028075,
+      "se_cluster_robust": 0.088859,
+      "p_value": 0.0,
+      "or_ci_low": 0.240094,
+      "or_ci_high": 0.340138,
+      "se_inflation": 3.165031
+    },
+    {
+      "term": "clean_adm1[Northern]",
+      "coefficient": 0.367024,
+      "odds_ratio": 1.443433,
+      "se_naive": 0.030217,
+      "se_cluster_robust": 0.118409,
+      "p_value": 0.001938,
+      "or_ci_low": 1.144475,
+      "or_ci_high": 1.820483,
+      "se_inflation": 3.918683
+    },
+    {
+      "term": "clean_adm1[Eastern]",
+      "coefficient": -0.250124,
+      "odds_ratio": 0.778704,
+      "se_naive": 0.036248,
+      "se_cluster_robust": 0.130286,
+      "p_value": 0.054882,
+      "or_ci_low": 0.603216,
+      "or_ci_high": 1.005245,
+      "se_inflation": 3.594274
+    },
+    {
+      "term": "clean_adm1[Central]",
+      "coefficient": 0.493873,
+      "odds_ratio": 1.63865,
+      "se_naive": 0.035059,
+      "se_cluster_robust": 0.15739,
+      "p_value": 0.001702,
+      "or_ci_low": 1.203692,
+      "or_ci_high": 2.230781,
+      "se_inflation": 4.4893
+    },
+    {
+      "term": "management_clean[Private Operator/Delegated Management]:age_at_report",
+      "coefficient": 0.040226,
+      "odds_ratio": 1.041046,
+      "se_naive": 0.004659,
+      "se_cluster_robust": 0.008224,
+      "p_value": 1e-06,
+      "or_ci_low": 1.0244,
+      "or_ci_high": 1.057963,
+      "se_inflation": 1.765079
+    },
+    {
+      "term": "management_clean[Other Institutional Management]:age_at_report",
+      "coefficient": -0.011267,
+      "odds_ratio": 0.988796,
+      "se_naive": 0.003349,
+      "se_cluster_robust": 0.00687,
+      "p_value": 0.100991,
+      "or_ci_low": 0.975571,
+      "or_ci_high": 1.0022,
+      "se_inflation": 2.051407
+    },
+    {
+      "term": "management_clean[Other]:age_at_report",
+      "coefficient": 0.002398,
+      "odds_ratio": 1.002401,
+      "se_naive": 0.007895,
+      "se_cluster_robust": 0.010891,
+      "p_value": 0.825748,
+      "or_ci_low": 0.98123,
+      "or_ci_high": 1.024028,
+      "se_inflation": 1.379525
+    }
+  ],
+  "limitations": [
+    "The census was surveyed between 2010 and 2015. Every effect here is an effect as of then, so Part C treats the model as a prior to be updated by the district's own inspections rather than as a current risk score.",
+    "There is no plain 'Functional' level in this census: 97.2% of the points counted as working are 'Functional, needs repair'. The model therefore separates total failure from degraded-but-working, and a triage list built on it de-prioritises 61,824 points a surveyor had already flagged as needing attention.",
+    "Failure is a status at one moment, not a time to failure. A point that broke and was repaired twice looks identical to one that never broke. A survival model would answer the better question and needs panel data this export does not contain.",
+    "62.9% of points carry no tariff record, so the fee-committee comparison contrasts 'a fee-collecting committee was recorded' with 'nothing was recorded', which mixes genuinely absent arrangements together with questions nobody asked.",
+    "The model is associational. Private operators may be given newer or more accessible points rather than manage them better, and nothing in a cross-section can separate those two stories.",
+    "The cluster bootstrap treats districts as exchangeable. They are not - Karamoja is not Kampala - so it understates uncertainty for the most unusual districts, which are the ones a national roll-out would most like to know about.",
+    "A district random-intercept model would use the clustering rather than merely correct for it. It was not chosen because the officer needs a population-average effect, but it is the first thing a successor to this work should fit."
+  ]
+}

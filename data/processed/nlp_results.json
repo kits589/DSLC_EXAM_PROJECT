@@ -1,0 +1,386 @@
+{
+  "generated_at_utc": "2026-12-07T13:38:37.936351+00:00",
+  "random_seed": 7,
+  "access": "B35874_B36078",
+  "relevance_audit": {
+    "n_documents": 997,
+    "hardware_term_document_counts": {
+      "borehole": 33,
+      "handpump": 3,
+      "hand pump": 2,
+      "tapstand": 0,
+      "kiosk": 0,
+      "protected well": 2,
+      "rainwater": 7
+    },
+    "documents_with_any_hardware_term": 42,
+    "share_with_any_hardware_term_pct": 4.21,
+    "documents_naming_uganda": 632,
+    "consequence": "no text-derived feature is added to the structured model; there is no join key and no relevant content. The corpus is characterised and tested instead"
+  },
+  "preprocessing_and_vectorisation": {
+    "vocabulary_size": 5123,
+    "shape": [
+      997,
+      5123
+    ],
+    "density_pct": 2.227,
+    "min_df": 5,
+    "max_df": 0.6,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "sublinear_tf": true,
+    "stopwords": "sklearn English, MINUS negations, PLUS domain boilerplate",
+    "negations_kept": [
+      "absence",
+      "cannot",
+      "fail",
+      "failed",
+      "failure",
+      "lack",
+      "lacking",
+      "neither",
+      "never",
+      "no",
+      "nobody",
+      "none",
+      "nor",
+      "not",
+      "nothing",
+      "without"
+    ],
+    "n_terms_containing_a_negation": 35,
+    "lemmatised": true,
+    "why_not_stemmed": "stemming returns non-words such as 'mainten' and 'faciliti'; these terms are printed in the report and on slides, so they must be readable",
+    "top_terms_by_mean_weight": [
+      "health",
+      "project",
+      "sanitation",
+      "include",
+      "development",
+      "improve",
+      "service",
+      "management",
+      "household",
+      "child",
+      "risk",
+      "access",
+      "factor",
+      "community",
+      "environmental",
+      "country",
+      "associate",
+      "hygiene",
+      "impact",
+      "analysis",
+      "wash",
+      "area",
+      "public",
+      "support",
+      "rural"
+    ]
+  },
+  "classification": {
+    "task": "predict the document's repository from its text alone",
+    "why_this_label": "known without annotation, so it cannot be fudged; and separability is itself the finding",
+    "n_documents": 997,
+    "class_balance": {
+      "Europe PMC": 666,
+      "World Bank": 331
+    },
+    "cv": "StratifiedKFold(5, shuffled, seed 7)",
+    "representations": {
+      "tfidf": {
+        "accuracy": 0.9679,
+        "macro_f1": 0.9629,
+        "confusion_matrix": [
+          [
+            299,
+            32
+          ],
+          [
+            0,
+            666
+          ]
+        ],
+        "per_class": {
+          "World Bank": {
+            "precision": 1.0,
+            "recall": 0.9033,
+            "f1-score": 0.9492,
+            "support": 331.0
+          },
+          "Europe PMC": {
+            "precision": 0.9542,
+            "recall": 1.0,
+            "f1-score": 0.9765,
+            "support": 666.0
+          }
+        }
+      },
+      "raw counts": {
+        "accuracy": 0.9819,
+        "macro_f1": 0.9796,
+        "confusion_matrix": [
+          [
+            321,
+            10
+          ],
+          [
+            8,
+            658
+          ]
+        ],
+        "per_class": {
+          "World Bank": {
+            "precision": 0.9757,
+            "recall": 0.9698,
+            "f1-score": 0.9727,
+            "support": 331.0
+          },
+          "Europe PMC": {
+            "precision": 0.985,
+            "recall": 0.988,
+            "f1-score": 0.9865,
+            "support": 666.0
+          }
+        }
+      }
+    },
+    "tfidf_macro_f1_gain_over_counts": -0.0167,
+    "better_representation_for_this_task": "raw counts",
+    "why_counts_won": "IDF suppresses the high-frequency repository boilerplate that identifies the repository, and normalisation discards document length, which differs by a measured margin between the sources (median 2,177 vs 1,389 characters)",
+    "representation_used_elsewhere": "TF-IDF, for clustering and term interpretation, where the goal is distinctive content not provenance",
+    "academic_marker_terms": {
+      "health": 1.7034,
+      "wash": 1.1888,
+      "drink": 1.0602,
+      "conduct": 1.0364,
+      "prevalence": 1.0013,
+      "factor": 0.9733,
+      "analysis": 0.972,
+      "sample": 0.9613,
+      "hygiene": 0.9451,
+      "infection": 0.9147,
+      "associate": 0.901,
+      "risk": 0.8984
+    },
+    "policy_marker_terms": {
+      "project": -3.5975,
+      "sector": -2.0713,
+      "development": -1.6617,
+      "bank": -1.4288,
+      "program": -1.2956,
+      "service": -1.1692,
+      "percent": -1.1512,
+      "poverty": -1.1481,
+      "government": -1.1064,
+      "road": -1.1063,
+      "plan": -1.0962,
+      "construction": -1.0737
+    }
+  },
+  "clustering": {
+    "method": "TruncatedSVD(100) then KMeans, k by silhouette",
+    "why_svd_first": "Euclidean distance is uninformative in 20,000 sparse dimensions",
+    "svd_variance_explained": 0.329,
+    "silhouette_by_k": {
+      "2": 0.06072,
+      "3": 0.06006,
+      "4": 0.04674,
+      "5": 0.04481,
+      "6": 0.04696,
+      "7": 0.04892,
+      "8": 0.05331,
+      "9": 0.05516,
+      "10": 0.05689
+    },
+    "chosen_k": 2,
+    "silhouette_at_chosen_k": 0.06072,
+    "interpretation": "weak separation; clusters describe the corpus and are not treated as discovered categories",
+    "max_cluster_purity_by_source": 0.984,
+    "what_the_clusters_recovered": "the repository split, unsupervised - provenance is the dominant axis of variation, not subject matter",
+    "themes": [
+      {
+        "cluster": 0,
+        "n_documents": 685,
+        "distinctive_terms": [
+          "health",
+          "factor",
+          "wash",
+          "prevalence",
+          "child",
+          "hygiene",
+          "infection",
+          "intervention",
+          "household",
+          "associate"
+        ],
+        "source_composition": {
+          "Europe PMC": 661,
+          "World Bank Documents & Reports": 24
+        }
+      },
+      {
+        "cluster": 1,
+        "n_documents": 312,
+        "distinctive_terms": [
+          "project",
+          "development",
+          "sector",
+          "plan",
+          "management",
+          "bank",
+          "construction",
+          "land",
+          "program",
+          "finance"
+        ],
+        "source_composition": {
+          "World Bank Documents & Reports": 307,
+          "Europe PMC": 5
+        }
+      }
+    ]
+  },
+  "district_mention_test": {
+    "test": "Spearman rank correlation, district mentions vs failure rate",
+    "why": "the only quantitative bridge between the corpus and the census: both name districts",
+    "districts_total": 134,
+    "districts_mentioned": 83,
+    "spearman_rho_vs_failure_rate": 0.04421,
+    "spearman_p_vs_failure_rate": 0.6120144539529385,
+    "spearman_rho_vs_n_points": 0.24814,
+    "spearman_p_vs_n_points": 0.003841425985441942,
+    "verdict": "no usable signal",
+    "most_mentioned": {
+      "Kampala": 63,
+      "Gulu": 15,
+      "Hoima": 15,
+      "Lira": 11,
+      "Jinja": 9,
+      "Kasese": 9,
+      "Wakiso": 9,
+      "Arua": 8
+    },
+    "deduction": "attention is not evidence of failure; the literature cannot be used to target repair crews"
+  },
+  "mechanism_corroboration": {
+    "method": "keyword vocabularies fixed in advance, so a mechanism the model ranked highly can return zero and be reported",
+    "mechanisms": [
+      {
+        "mechanism": "ageing and maintenance",
+        "documents": 169,
+        "share_pct": 16.95,
+        "per_term": {
+          "operation and maintenance": 15,
+          "maintenance": 72,
+          "spare part": 4,
+          "repair": 10,
+          "caretaker": 5,
+          "breakdown": 5,
+          "downtime": 0,
+          "rehabilitation": 42,
+          "life span": 0,
+          "ageing": 0,
+          "aging": 64
+        }
+      },
+      {
+        "mechanism": "management arrangement",
+        "documents": 123,
+        "share_pct": 12.34,
+        "per_term": {
+          "community management": 1,
+          "water user committee": 0,
+          "water committee": 1,
+          "private operator": 10,
+          "management model": 2,
+          "institutional": 93,
+          "utility": 24,
+          "delegated management": 0
+        }
+      },
+      {
+        "mechanism": "tariff and cost recovery",
+        "documents": 57,
+        "share_pct": 5.72,
+        "per_term": {
+          "tariff": 8,
+          "cost recovery": 2,
+          "user fee": 1,
+          "willingness to pay": 2,
+          "revenue": 20,
+          "payment": 13,
+          "subsidy": 1,
+          "affordability": 14
+        }
+      },
+      {
+        "mechanism": "supply technology",
+        "documents": 41,
+        "share_pct": 4.11,
+        "per_term": {
+          "borehole": 33,
+          "handpump": 3,
+          "hand pump": 2,
+          "tapstand": 0,
+          "kiosk": 0,
+          "piped scheme": 0,
+          "protected spring": 4,
+          "rainwater harvesting": 4,
+          "shallow well": 3
+        }
+      },
+      {
+        "mechanism": "accessibility and distance",
+        "documents": 27,
+        "share_pct": 2.71,
+        "per_term": {
+          "distance to water": 3,
+          "walking distance": 1,
+          "travel time": 3,
+          "queue": 0,
+          "accessibility": 21,
+          "rural remote": 0
+        }
+      },
+      {
+        "mechanism": "functionality itself",
+        "documents": 20,
+        "share_pct": 2.01,
+        "per_term": {
+          "non-functional": 2,
+          "nonfunctional": 0,
+          "functionality": 11,
+          "functional water": 2,
+          "breakdown rate": 0,
+          "service level": 6,
+          "slippage": 1
+        }
+      }
+    ],
+    "glm_strongest_significant_terms": [
+      "supply_type[Piped tapstand]",
+      "supply_type[Hand pump]",
+      "fee_committee[fee_committee]",
+      "management_clean[Private Operator/Delegated Management]",
+      "clean_adm1[Central]",
+      "management_clean[Other]"
+    ],
+    "agreement": "ageing/maintenance and management arrangement are discussed by both",
+    "disagreement": "supply technology is the model's strongest predictor and is named in a small minority of documents"
+  },
+  "figures": [
+    "nlp_corpus.png",
+    "nlp_attention_vs_failure.png"
+  ],
+  "limitations": [
+    "The corpus is abstracts and document summaries, not full texts. A paper's methods section might name the pump type its abstract omits, so the hardware counts in the relevance audit are a floor rather than an estimate.",
+    "District mentions are matched on name alone. Several Ugandan district names are also town names and one, Kampala, is both a district and the capital, so the mention counts conflate writing about a place with writing about its water points.",
+    "Two repositories were searched. A corpus including Ugandan ministry reports and NGO field evaluations would plausibly be far richer in hardware vocabulary, and that is the first thing a successor should collect.",
+    "The classification label is the repository, which is a proxy for 'academic versus policy writing' and not the same thing: the World Bank publishes research and Europe PMC indexes policy commentary."
+  ]
+}

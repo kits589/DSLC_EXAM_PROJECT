@@ -1,0 +1,212 @@
+{
+  "generated_at_utc": "2026-12-10T18:14:36.594707+00:00",
+  "access": "B35874_B36078",
+  "random_seed": 7,
+  "verification": {
+    "checks": [
+      {
+        "check": "one seed everywhere",
+        "passed": true,
+        "detail": "{'eda': 7, 'stat': 7, 'ml': 7, 'nlp': 7}"
+      },
+      {
+        "check": "one access number everywhere",
+        "passed": true,
+        "detail": "['B35874_B36078']"
+      },
+      {
+        "check": "Milestones 2 and 3 share the identical hold-out",
+        "passed": true,
+        "detail": "27 districts, same list: True"
+      },
+      {
+        "check": "one target everywhere",
+        "passed": true,
+        "detail": "'is_broken'"
+      },
+      {
+        "check": "the GLM scores the same in both milestones",
+        "passed": true,
+        "detail": "0.31160 vs 0.31160"
+      },
+      {
+        "check": "class balance consistent with the cleaning report",
+        "passed": true,
+        "detail": "17.43% broken in 77,048 rows"
+      },
+      {
+        "check": "at least 4,000 observations",
+        "passed": true,
+        "detail": "77,048"
+      },
+      {
+        "check": "at least 8 variables",
+        "passed": true,
+        "detail": "39"
+      },
+      {
+        "check": "at least 300 text documents",
+        "passed": true,
+        "detail": "997"
+      },
+      {
+        "check": "no barred column in the statistical design",
+        "passed": true,
+        "detail": "none"
+      }
+    ],
+    "all_passed": true,
+    "holdout_districts": [
+      "Agago",
+      "Bulambuli",
+      "Buvuma",
+      "Kaberamaido",
+      "Kakumiro",
+      "Kalangala",
+      "Kanungu",
+      "Karenga",
+      "Kassanda",
+      "Katakwi",
+      "Kayunga",
+      "Kiboga",
+      "Kisoro",
+      "Kotido",
+      "Kween",
+      "Kyankwanzi",
+      "Kyegegwa",
+      "Kyotera",
+      "Masindi",
+      "Mayuge",
+      "Mitooma",
+      "Mubende",
+      "Namutumba",
+      "Napak",
+      "Otuke",
+      "Tororo",
+      "Wakiso"
+    ]
+  },
+  "dataset": {
+    "rows": 77048,
+    "columns": 39,
+    "districts": 134,
+    "text_documents": 997,
+    "class_balance_pct": {
+      "broken": 17.43,
+      "functional": 82.57
+    }
+  },
+  "decision": {
+    "recommended_model": "random_forest",
+    "highest_scoring_model": "random_forest",
+    "margin_over_glm_pct": 21.14,
+    "decision_rule": "deploy an ML model only if it beats the GLM by >5% PR-AUC, the approximate fold-to-fold spread of the grouped CV",
+    "what_was_given_up": "auditable coefficients. random_forest beats the GLM by +21.1% of PR-AUC, which is outside the fold-to-fold spread, so the rule selects it - but there is no odds ratio to quote, the explanation of a single ranking becomes a directional local attribution rather than an exact one, and behaviour on unseen categories is no longer predictable. The GLM is retained as the EXPLANATORY model for exactly that reason",
+    "two_models_two_jobs": "the GLM explains (odds ratios the district argues policy with) and the recommended model ranks (Tuesday's work list). Keeping both is a decision, not indecision",
+    "operating_point": {
+      "model": "random_forest",
+      "capacity": {
+        "capacity_pct": 10.0,
+        "n_visited": 1220,
+        "n_broken_found": 510,
+        "n_broken_total": 2053,
+        "precision_pct": 41.8,
+        "recall_pct": 24.84
+      },
+      "cost_threshold": {
+        "cost_ratio_fn_to_fp": 5.0,
+        "optimal_threshold": 0.205,
+        "cost_at_optimal": 6748.0,
+        "cost_at_half": 9395.0,
+        "cost_saved_vs_half_pct": 28.17,
+        "precision_at_optimal_pct": 29.34,
+        "recall_at_optimal_pct": 66.1,
+        "share_flagged_pct": 38.35
+      }
+    },
+    "claims_measured_in_this_repository": [
+      "The spatial hold-out costs +2.1% of PR-AUC against a random split, and the wrong splitter understates fold-to-fold spread 5.6-fold.",
+      "Cluster-robust standard errors are 2.96 times the naive ones; treating 64,987 points as independent would have narrowed every interval by that factor.",
+      "Survey vintage would lift hold-out PR-AUC +8.3% and is unavailable for the points the officer must triage, so it is barred from the predictive model.",
+      "Collapsing the two collinear technology variables cut the worst VIF from 319 to 2.2 and changed PR-AUC by +0.03%.",
+      "The two candidate definitions of failure produce rankings correlated 0.993 with 84% work-list overlap at crew capacity.",
+      "The WASH literature does not predict district failure (Spearman rho = +0.044, p = 0.61), so no text feature enters any model.",
+      "Removing the context feature group changes cross-validated PR-AUC by -0.1%, and removing management by -15.7%.",
+      "Re-weighting the loss for imbalance decalibrates the probability while barely moving the ranking, so the threshold was moved instead (cost-optimal 0.185, saving 30.2% of expected cost against 0.5)."
+    ],
+    "claims_from_reasoning_or_policy": [
+      "The 5:1 cost of a false negative to a false positive is a policy choice, not a measurement. It sits in config.py so the district can change it and re-run.",
+      "The crew capacity of 10% of a district per cycle is an assumption about logistics that nobody in this project has verified with a district water office.",
+      "That a mixed-effects model would answer a different question than the one the officer asked is an argument from the structure of the problem, not something this project measured by fitting one.",
+      "The deployment and monitoring plan is a design, not a trial. None of it has been run against a real inspection cycle."
+    ],
+    "scoreboard": [
+      {
+        "model": "random_forest",
+        "pr_auc": 0.37748,
+        "roc_auc": 0.72533,
+        "brier": 0.1261,
+        "recall_at_capacity_pct": 24.84,
+        "precision_at_capacity_pct": 41.8
+      },
+      {
+        "model": "hist_gradient_boosting",
+        "pr_auc": 0.36539,
+        "roc_auc": 0.72283,
+        "brier": 0.12691,
+        "recall_at_capacity_pct": 24.55,
+        "precision_at_capacity_pct": 41.31
+      },
+      {
+        "model": "decision_tree",
+        "pr_auc": 0.35433,
+        "roc_auc": 0.69785,
+        "brier": 0.12761,
+        "recall_at_capacity_pct": 24.89,
+        "precision_at_capacity_pct": 41.89
+      },
+      {
+        "model": "binomial GLM (Milestone 2)",
+        "pr_auc": 0.3116,
+        "roc_auc": 0.6875,
+        "brier": 0.132,
+        "recall_at_capacity_pct": 21.58,
+        "precision_at_capacity_pct": 36.31
+      },
+      {
+        "model": "penalised_logistic",
+        "pr_auc": 0.31091,
+        "roc_auc": 0.68749,
+        "brier": 0.13228,
+        "recall_at_capacity_pct": 22.02,
+        "precision_at_capacity_pct": 37.05
+      },
+      {
+        "model": "oldest first (no model)",
+        "pr_auc": 0.21753,
+        "roc_auc": 0.58724,
+        "brier": NaN,
+        "recall_at_capacity_pct": 14.52,
+        "precision_at_capacity_pct": 24.43
+      },
+      {
+        "model": "majority class (all functional)",
+        "pr_auc": 0.1702,
+        "roc_auc": 0.5,
+        "brier": NaN,
+        "recall_at_capacity_pct": 0.0,
+        "precision_at_capacity_pct": 0.0
+      }
+    ]
+  },
+  "figures": [
+    "final_comparison.png",
+    "final_calibration.png"
+  ],
+  "provenance": {
+    "structured": "WPdx+ via Socrata, filtered to the Ministry of Water and Environment national census",
+    "text": "Europe PMC and World Bank Documents & Reports, five verified queries each with its total recorded",
+    "no_api_keys_required": true,
+    "no_personal_data": true
+  }
+}

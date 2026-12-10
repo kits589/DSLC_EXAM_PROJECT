@@ -1,0 +1,124 @@
+{
+  "waterpoints": {
+    "dataset": "Water Point Data Exchange Plus (WPdx+)",
+    "publisher": "Water Point Data Exchange",
+    "country_filter": "Uganda",
+    "endpoint": "https://data.waterpointdata.org/resource/eqje-vguj.json",
+    "resource_id_used": "eqje-vguj",
+    "resource_id_in_config": "eqje-vguj",
+    "catalogue_api": "https://api.us.socrata.com/api/catalog/v1",
+    "licence": "CC BY 4.0 (Water Point Data Exchange)",
+    "attribution": "Water Point Data Exchange (WPdx+), accessed via the Socrata Open Data API. Licensed CC BY 4.0.",
+    "api_key_required": false,
+    "collected_utc": "2026-12-09T13:23:34.331801+00:00",
+    "rows": 97285,
+    "columns": 29,
+    "column_names": [
+      "wpdx_id",
+      "row_id",
+      "source",
+      "dataset_title",
+      "report_date",
+      "is_latest",
+      "is_duplicate",
+      "location_id",
+      "status_id",
+      "status_clean",
+      "status",
+      "clean_adm1",
+      "clean_adm2",
+      "clean_adm3",
+      "lat_deg",
+      "lon_deg",
+      "is_urban",
+      "water_source_clean",
+      "water_tech_clean",
+      "facility_type",
+      "install_year",
+      "management_clean",
+      "pay",
+      "subjective_quality",
+      "distance_to_city",
+      "distance_to_town",
+      "distance_to_primary",
+      "distance_to_tertiary",
+      "cluster_size"
+    ],
+    "sha256": "9bd6ece45bf22e2093e11768d0fb56c2b661149d27a83fe405a3862600220fe2",
+    "exam_minima": {
+      "observations": 4000,
+      "variables": 8
+    },
+    "first_look": {
+      "status_id_counts": {
+        "Yes": 78384,
+        "No": 16537,
+        "Unknown": 2364
+      },
+      "broken_share_of_known_pct": 17.42,
+      "n_clean_adm1": 4,
+      "n_clean_adm2": 135,
+      "n_clean_adm3": 192,
+      "install_year_missing": 12557,
+      "install_year_impossible": 4,
+      "install_year_impossible_values": [
+        2040,
+        2043,
+        2045,
+        2050
+      ],
+      "flagged_duplicates": 711,
+      "sources": 26
+    }
+  },
+  "text_corpus": {
+    "sources": [
+      "World Bank Documents & Reports",
+      "Europe PMC"
+    ],
+    "endpoints": [
+      "https://search.worldbank.org/api/v3/wds",
+      "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
+    ],
+    "worldbank_queries": [
+      "Uganda rural water supply",
+      "Uganda water supply operation maintenance",
+      "Uganda water supply small towns",
+      "Uganda water sanitation hygiene",
+      "Uganda water point functionality"
+    ],
+    "europepmc_query": "(Uganda) AND (\"water point\" OR \"water points\" OR handpump OR borehole OR \"rural water\" OR \"water supply\" OR \"drinking water\" OR sanitation OR WASH OR groundwater OR \"water quality\")",
+    "api_key_required": false,
+    "collected_utc": "2026-12-09T14:50:00.376140+00:00",
+    "documents": 997,
+    "fields_retained": [
+      "doc_id",
+      "source",
+      "date",
+      "title",
+      "text"
+    ],
+    "privacy": "Minimisation at collection: no author names, affiliations or contact details requested or stored. Residual e-mails, URLs and telephone numbers tokenised.",
+    "relevance_audit": {
+      "collected": 1111,
+      "names_uganda": 633,
+      "names_uganda_pct": 57.0,
+      "topical_water_sanitation": 729,
+      "both": 365,
+      "dropped_neither": 114,
+      "retained": 997,
+      "by_source_uganda_pct": {
+        "Europe PMC": 40.2,
+        "World Bank Documents & Reports": 93.9
+      }
+    },
+    "residual_contact_details": {
+      "email": 0,
+      "url": 0,
+      "phone": 0,
+      "html_tag": 0
+    },
+    "sha256": "a6e9b0457d2061f51f93be66b2fd50e7aa79d0783bddff1a95ae3c9c3eaa77a6",
+    "exam_minimum_documents": 300
+  }
+}

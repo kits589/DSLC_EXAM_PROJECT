@@ -1,0 +1,566 @@
+{
+  "generated_at_utc": "2026-12-09T13:27:49.999590+00:00",
+  "random_seed": 7,
+  "rows": 77048,
+  "districts": 134,
+  "target": "is_broken",
+  "alpha": 0.05,
+  "univariate": {
+    "n": 77048,
+    "broken": 13433,
+    "broken_pct": 17.43,
+    "majority_class_accuracy_pct": 82.57,
+    "class_ratio_functional_to_broken": 4.74,
+    "districts": 134,
+    "age_years": {
+      "n_known": 72372,
+      "missing_pct": 6.07,
+      "mean": 24.82,
+      "median": 23.0,
+      "p10": 16.0,
+      "p90": 34.0,
+      "skew": 2.405
+    },
+    "district_failure_rate_pct": {
+      "districts_with_30plus_points": 132,
+      "min": 0.0,
+      "median": 16.28,
+      "max": 43.09,
+      "iqr": [
+        12.02,
+        23.43
+      ]
+    }
+  },
+  "bivariate": {
+    "management_clean": [
+      {
+        "level": "Other",
+        "n": 592,
+        "broken": 170,
+        "rate_pct": 28.72,
+        "ci_low_pct": 25.22,
+        "ci_high_pct": 32.49,
+        "districts": 102
+      },
+      {
+        "level": "Other Institutional Management",
+        "n": 8815,
+        "broken": 2458,
+        "rate_pct": 27.88,
+        "ci_low_pct": 26.96,
+        "ci_high_pct": 28.83,
+        "districts": 131
+      },
+      {
+        "level": "Community Management",
+        "n": 58803,
+        "broken": 10046,
+        "rate_pct": 17.08,
+        "ci_low_pct": 16.78,
+        "ci_high_pct": 17.39,
+        "districts": 134
+      },
+      {
+        "level": "Private Operator/Delegated Management",
+        "n": 8838,
+        "broken": 759,
+        "rate_pct": 8.59,
+        "ci_low_pct": 8.02,
+        "ci_high_pct": 9.19,
+        "districts": 125
+      }
+    ],
+    "water_tech_clean": [
+      {
+        "level": "Hand Pump - Afridev",
+        "n": 24572,
+        "broken": 4633,
+        "rate_pct": 18.85,
+        "ci_low_pct": 18.37,
+        "ci_high_pct": 19.35,
+        "districts": 130
+      },
+      {
+        "level": "Public Tapstand",
+        "n": 13880,
+        "broken": 2512,
+        "rate_pct": 18.1,
+        "ci_low_pct": 17.47,
+        "ci_high_pct": 18.75,
+        "districts": 117
+      },
+      {
+        "level": "Unknown",
+        "n": 37771,
+        "broken": 6196,
+        "rate_pct": 16.4,
+        "ci_low_pct": 16.03,
+        "ci_high_pct": 16.78,
+        "districts": 132
+      },
+      {
+        "level": "Kiosk",
+        "n": 823,
+        "broken": 92,
+        "rate_pct": 11.18,
+        "ci_low_pct": 9.2,
+        "ci_high_pct": 13.51,
+        "districts": 69
+      },
+      {
+        "level": "Hand Pump",
+        "n": 1,
+        "broken": 0,
+        "rate_pct": 0.0,
+        "ci_low_pct": 0.0,
+        "ci_high_pct": 79.35,
+        "districts": 1
+      },
+      {
+        "level": "Hand Pump - India Mark",
+        "n": 1,
+        "broken": 0,
+        "rate_pct": 0.0,
+        "ci_low_pct": 0.0,
+        "ci_high_pct": 79.35,
+        "districts": 1
+      }
+    ],
+    "water_source_clean": [
+      {
+        "level": "Borehole/Tubewell",
+        "n": 24533,
+        "broken": 4616,
+        "rate_pct": 18.82,
+        "ci_low_pct": 18.33,
+        "ci_high_pct": 19.31,
+        "districts": 130
+      },
+      {
+        "level": "Unknown",
+        "n": 14589,
+        "broken": 2587,
+        "rate_pct": 17.73,
+        "ci_low_pct": 17.12,
+        "ci_high_pct": 18.36,
+        "districts": 117
+      },
+      {
+        "level": "Rainwater Harvesting",
+        "n": 14166,
+        "broken": 2472,
+        "rate_pct": 17.45,
+        "ci_low_pct": 16.83,
+        "ci_high_pct": 18.08,
+        "districts": 130
+      },
+      {
+        "level": "Protected Well",
+        "n": 23760,
+        "broken": 3758,
+        "rate_pct": 15.82,
+        "ci_low_pct": 15.36,
+        "ci_high_pct": 16.29,
+        "districts": 122
+      }
+    ],
+    "fee_committee": [
+      {
+        "level": "no_record",
+        "n": 48447,
+        "broken": 10750,
+        "rate_pct": 22.19,
+        "ci_low_pct": 21.82,
+        "ci_high_pct": 22.56,
+        "districts": 134
+      },
+      {
+        "level": "fee_committee",
+        "n": 28601,
+        "broken": 2683,
+        "rate_pct": 9.38,
+        "ci_low_pct": 9.05,
+        "ci_high_pct": 9.72,
+        "districts": 133
+      }
+    ],
+    "is_urban_flag": [
+      {
+        "level": "False",
+        "n": 74786,
+        "broken": 13182,
+        "rate_pct": 17.63,
+        "ci_low_pct": 17.35,
+        "ci_high_pct": 17.9,
+        "districts": 133
+      },
+      {
+        "level": "True",
+        "n": 2262,
+        "broken": 251,
+        "rate_pct": 11.1,
+        "ci_low_pct": 9.87,
+        "ci_high_pct": 12.46,
+        "districts": 27
+      }
+    ],
+    "clean_adm1": [
+      {
+        "level": "Northern",
+        "n": 16503,
+        "broken": 3733,
+        "rate_pct": 22.62,
+        "ci_low_pct": 21.99,
+        "ci_high_pct": 23.26,
+        "districts": 37
+      },
+      {
+        "level": "Central",
+        "n": 15244,
+        "broken": 2881,
+        "rate_pct": 18.9,
+        "ci_low_pct": 18.29,
+        "ci_high_pct": 19.53,
+        "districts": 26
+      },
+      {
+        "level": "Western",
+        "n": 29805,
+        "broken": 5008,
+        "rate_pct": 16.8,
+        "ci_low_pct": 16.38,
+        "ci_high_pct": 17.23,
+        "districts": 34
+      },
+      {
+        "level": "Eastern",
+        "n": 15496,
+        "broken": 1811,
+        "rate_pct": 11.69,
+        "ci_low_pct": 11.19,
+        "ci_high_pct": 12.2,
+        "districts": 37
+      }
+    ]
+  },
+  "multivariate": {
+    "management_levels_tested": [
+      "Community Management",
+      "Private Operator/Delegated Management",
+      "Other Institutional Management"
+    ],
+    "grid": [
+      {
+        "management_clean": "Community Management",
+        "age_band": "11-15",
+        "size": 4277,
+        "rate_pct": 3.23
+      },
+      {
+        "management_clean": "Community Management",
+        "age_band": "16-20",
+        "size": 14397,
+        "rate_pct": 13.71
+      },
+      {
+        "management_clean": "Community Management",
+        "age_band": "21-30",
+        "size": 23259,
+        "rate_pct": 17.8
+      },
+      {
+        "management_clean": "Community Management",
+        "age_band": "31+",
+        "size": 13753,
+        "rate_pct": 22.75
+      },
+      {
+        "management_clean": "Other Institutional Management",
+        "age_band": "11-15",
+        "size": 224,
+        "rate_pct": 5.36
+      },
+      {
+        "management_clean": "Other Institutional Management",
+        "age_band": "16-20",
+        "size": 3187,
+        "rate_pct": 26.58
+      },
+      {
+        "management_clean": "Other Institutional Management",
+        "age_band": "21-30",
+        "size": 3597,
+        "rate_pct": 29.11
+      },
+      {
+        "management_clean": "Other Institutional Management",
+        "age_band": "31+",
+        "size": 968,
+        "rate_pct": 32.75
+      },
+      {
+        "management_clean": "Private Operator/Delegated Management",
+        "age_band": "11-15",
+        "size": 1588,
+        "rate_pct": 1.64
+      },
+      {
+        "management_clean": "Private Operator/Delegated Management",
+        "age_band": "16-20",
+        "size": 3448,
+        "rate_pct": 6.35
+      },
+      {
+        "management_clean": "Private Operator/Delegated Management",
+        "age_band": "21-30",
+        "size": 2196,
+        "rate_pct": 11.98
+      },
+      {
+        "management_clean": "Private Operator/Delegated Management",
+        "age_band": "31+",
+        "size": 949,
+        "rate_pct": 18.44
+      }
+    ],
+    "age_gradient_pct_points_by_manager": {
+      "Community Management": 19.52,
+      "Other Institutional Management": 27.39,
+      "Private Operator/Delegated Management": 16.8
+    },
+    "gradient_spread_pct_points": 10.59
+  },
+  "h1_management": {
+    "levels_tested": [
+      "Community Management",
+      "Private Operator/Delegated Management",
+      "Other Institutional Management",
+      "Other"
+    ],
+    "pooled_chi2": {
+      "chi2": 1206.55,
+      "dof": 3,
+      "p": 2.775264504829939e-261,
+      "n": 77048
+    },
+    "cramers_v": 0.1251,
+    "district_level": {
+      "levels_with_enough_districts": [
+        "Community Management",
+        "Private Operator/Delegated Management",
+        "Other Institutional Management",
+        "Other"
+      ],
+      "permutation": {
+        "statistic_range_of_group_means": 0.1814,
+        "p": 9.999000099990002e-05,
+        "n_permutations": 10000,
+        "group_sizes_districts": [
+          132,
+          74,
+          126,
+          17
+        ]
+      },
+      "kruskal_p": 4.1908326054356616e-20
+    },
+    "rates_pct": [
+      {
+        "level": "Other",
+        "n": 592,
+        "broken": 170,
+        "rate_pct": 28.72,
+        "ci_low_pct": 25.22,
+        "ci_high_pct": 32.49,
+        "districts": 102
+      },
+      {
+        "level": "Other Institutional Management",
+        "n": 8815,
+        "broken": 2458,
+        "rate_pct": 27.88,
+        "ci_low_pct": 26.96,
+        "ci_high_pct": 28.83,
+        "districts": 131
+      },
+      {
+        "level": "Community Management",
+        "n": 58803,
+        "broken": 10046,
+        "rate_pct": 17.08,
+        "ci_low_pct": 16.78,
+        "ci_high_pct": 17.39,
+        "districts": 134
+      },
+      {
+        "level": "Private Operator/Delegated Management",
+        "n": 8838,
+        "broken": 759,
+        "rate_pct": 8.59,
+        "ci_low_pct": 8.02,
+        "ci_high_pct": 9.19,
+        "districts": 125
+      }
+    ]
+  },
+  "h2_technology": {
+    "levels_tested": [
+      "Hand Pump - Afridev",
+      "Public Tapstand",
+      "Kiosk"
+    ],
+    "pooled_chi2": {
+      "chi2": 32.76,
+      "dof": 2,
+      "p": 7.70329406640882e-08,
+      "n": 39275
+    },
+    "cramers_v": 0.0289,
+    "district_level": {
+      "levels_with_enough_districts": [
+        "Hand Pump - Afridev",
+        "Public Tapstand",
+        "Kiosk"
+      ],
+      "permutation": {
+        "statistic_range_of_group_means": 0.1361,
+        "p": 0.0031996800319968005,
+        "n_permutations": 10000,
+        "group_sizes_districts": [
+          124,
+          84,
+          25
+        ]
+      }
+    },
+    "rates_pct": [
+      {
+        "level": "Hand Pump - Afridev",
+        "n": 24572,
+        "broken": 4633,
+        "rate_pct": 18.85,
+        "ci_low_pct": 18.37,
+        "ci_high_pct": 19.35,
+        "districts": 130
+      },
+      {
+        "level": "Public Tapstand",
+        "n": 13880,
+        "broken": 2512,
+        "rate_pct": 18.1,
+        "ci_low_pct": 17.47,
+        "ci_high_pct": 18.75,
+        "districts": 117
+      },
+      {
+        "level": "Kiosk",
+        "n": 823,
+        "broken": 92,
+        "rate_pct": 11.18,
+        "ci_low_pct": 9.2,
+        "ci_high_pct": 13.51,
+        "districts": 69
+      }
+    ]
+  },
+  "h3_tariff": {
+    "restated": "The original H3 on tariff payment is untestable: the census records a fee-collecting committee or nothing, with a single 'No tarrif' row. H3 is therefore about RECORDED fee collection, and the comparison group mixes no tariff with not asked.",
+    "n_fee_committee": 28601,
+    "n_no_record": 48447,
+    "rate_fee_committee_pct": 9.38,
+    "rate_no_record_pct": 22.19,
+    "difference_pct_points": -12.81,
+    "cramers_v": 0.1631,
+    "pooled_two_proportion_z": {
+      "z": -45.272,
+      "p": 0.0
+    },
+    "fisher_exact": {
+      "odds_ratio": 2.7548,
+      "p": 0.0
+    },
+    "paired_within_district": {
+      "districts_with_both": 132,
+      "districts_favouring_fee_committee": 122,
+      "wilcoxon_statistic": 139.0,
+      "p": 7.141306494375113e-22,
+      "median_difference_pct_points": -13.09
+    }
+  },
+  "parametric_nonparametric_disagreement": {
+    "n_scanned": 19,
+    "n_disagreements": 3,
+    "disagreement_rate_pct": 15.79,
+    "cases": [
+      {
+        "feature": "clean_adm1",
+        "comparison": "Northern vs Central",
+        "rate_left_pct": 22.62,
+        "rate_right_pct": 18.9,
+        "n_left": 16503,
+        "n_right": 15244,
+        "districts_left": 37,
+        "districts_right": 25,
+        "pooled_z_p": 4.440892098500626e-16,
+        "district_mannwhitney_p": 0.11445280652787125,
+        "pooled_rejects": true,
+        "p_gap_log10": 14.41
+      },
+      {
+        "feature": "clean_adm1",
+        "comparison": "Western vs Central",
+        "rate_left_pct": 16.8,
+        "rate_right_pct": 18.9,
+        "n_left": 29805,
+        "n_right": 15244,
+        "districts_left": 33,
+        "districts_right": 25,
+        "pooled_z_p": 3.022060335311494e-08,
+        "district_mannwhitney_p": 0.21482433801758194,
+        "pooled_rejects": true,
+        "p_gap_log10": 6.85
+      },
+      {
+        "feature": "water_tech_clean",
+        "comparison": "Hand Pump - Afridev vs Public Tapstand",
+        "rate_left_pct": 18.85,
+        "rate_right_pct": 18.1,
+        "n_left": 24572,
+        "n_right": 13880,
+        "districts_left": 124,
+        "districts_right": 84,
+        "pooled_z_p": 0.0668793030384276,
+        "district_mannwhitney_p": 0.01635856988852675,
+        "pooled_rejects": false,
+        "p_gap_log10": -0.61
+      }
+    ],
+    "lead_case": {
+      "feature": "clean_adm1",
+      "comparison": "Northern vs Central",
+      "rate_left_pct": 22.62,
+      "rate_right_pct": 18.9,
+      "n_left": 16503,
+      "n_right": 15244,
+      "districts_left": 37,
+      "districts_right": 25,
+      "pooled_z_p": 4.440892098500626e-16,
+      "district_mannwhitney_p": 0.11445280652787125,
+      "pooled_rejects": true,
+      "p_gap_log10": 14.41
+    }
+  },
+  "stakeholder_insights": [
+    "**Where you are matters more than what you have.** District failure rates run from 0% to 43% (median 16%) across 132 districts, a spread far wider than any difference between technologies or management types. A district-level repair budget allocated per capita rather than per failure is therefore mis-aimed before any model is built.",
+    "**Management arrangement separates the extremes, but not by much.** Other points fail at 28.7% against 8.6% for Private Operator/Delegated Management, and Cramer's V is only 0.125. Management is worth recording and worth reforming, but it is not a triage rule: most broken points sit in the commonest category simply because most points do.",
+    "**A recorded fee-collecting committee is the single strongest marker in the data, and it survives the obvious objection.** Points with one fail at 9.4% against 22.2% where nothing was recorded. Comparing the two *inside the same district* (132 districts carry both, 122 favouring the committee) still gives a median gap of -13.1 percentage points, so it is not merely that better-off districts both organise committees and maintain pumps. Two cautions before acting on it: the comparison group mixes 'no tariff' with 'not asked', so part of this gap is survey completeness; and a committee is a marker of a functioning local institution, not a lever you can pull by decree.",
+    "**Age bites at different speeds under different managers.** The failure rate gradient from the youngest to the oldest age band differs by 11 percentage points across management types. Preventive maintenance schedules should therefore be set per management arrangement rather than as one national interval, and this is the interaction the statistical model tests rather than assumes.",
+    "**Treat any district comparison from this data with suspicion.** Of 19 category comparisons, 3 (16%) reverse their verdict when the district rather than the water point is treated as the unit of analysis. With 134 districts and 77,048 points, a pooled test will call almost anything significant. Ask for the effect size and the number of districts behind every claim, including the ones in this report."
+  ],
+  "figures": [
+    "eda_univariate.png",
+    "eda_bivariate.png",
+    "eda_interaction.png"
+  ]
+}

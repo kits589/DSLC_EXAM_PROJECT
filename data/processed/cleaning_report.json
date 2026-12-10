@@ -1,0 +1,429 @@
+{
+  "source_profile": {
+    "Ministry of Water and Environment, Uganda": {
+      "rows": 77048,
+      "broken_pct": 17.4,
+      "districts": 134
+    },
+    "Evidence Action": {
+      "rows": 5635,
+      "broken_pct": 100.0,
+      "districts": 17
+    },
+    "The Water Trust": {
+      "rows": 3580,
+      "broken_pct": 25.9,
+      "districts": 5
+    },
+    "Water For People": {
+      "rows": 1905,
+      "broken_pct": 24.7,
+      "districts": 7
+    },
+    "C & D": {
+      "rows": 1562,
+      "broken_pct": 100.0,
+      "districts": 11
+    },
+    "Ugandan Water Project": {
+      "rows": 1330,
+      "broken_pct": 100.0,
+      "districts": 62
+    },
+    "Lifeline": {
+      "rows": 879,
+      "broken_pct": 100.0,
+      "districts": 3
+    },
+    "OCHA ROSEA": {
+      "rows": 846,
+      "broken_pct": 100.0,
+      "districts": 8
+    },
+    "IRC": {
+      "rows": 764,
+      "broken_pct": 35.7,
+      "districts": 2
+    },
+    "Water for People": {
+      "rows": 756,
+      "broken_pct": 32.9,
+      "districts": 2
+    },
+    "YouthMappers Gulu Chapter": {
+      "rows": 685,
+      "broken_pct": 18.2,
+      "districts": 2
+    },
+    "World Vision": {
+      "rows": 573,
+      "broken_pct": 100.0,
+      "districts": 16
+    },
+    "Living Water International": {
+      "rows": 438,
+      "broken_pct": 100.0,
+      "districts": 38
+    },
+    "Aquaya": {
+      "rows": 332,
+      "broken_pct": 100.0,
+      "districts": 3
+    },
+    "Stanford University and International Lifeline Fund": {
+      "rows": 298,
+      "broken_pct": 100.0,
+      "districts": 3
+    },
+    "UNHCR": {
+      "rows": 281,
+      "broken_pct": 100.0,
+      "districts": 9
+    },
+    "TTC Mobile": {
+      "rows": 161,
+      "broken_pct": 90.1,
+      "districts": 3
+    },
+    "charity: water": {
+      "rows": 125,
+      "broken_pct": 100.0,
+      "districts": 3
+    },
+    "International Lifeline Fund": {
+      "rows": 41,
+      "broken_pct": 100.0,
+      "districts": 4
+    },
+    "CARE-Uganda-Otuke": {
+      "rows": 17,
+      "broken_pct": 23.5,
+      "districts": 7
+    },
+    "Drop in the Bucket": {
+      "rows": 13,
+      "broken_pct": 100.0,
+      "districts": 1
+    },
+    "WaterAid UK": {
+      "rows": 6,
+      "broken_pct": 100.0,
+      "districts": 1
+    },
+    "YouthMappers Gulu": {
+      "rows": 4,
+      "broken_pct": 100.0,
+      "districts": 1
+    },
+    "Water4": {
+      "rows": 4,
+      "broken_pct": 100.0,
+      "districts": 3
+    },
+    "The Water Trust Uganda": {
+      "rows": 1,
+      "broken_pct": 0.0,
+      "districts": 1
+    },
+    "WaterAid": {
+      "rows": 1,
+      "broken_pct": 100.0,
+      "districts": 1
+    }
+  },
+  "sources_reporting_100pct_broken": [
+    "Evidence Action",
+    "C & D",
+    "Ugandan Water Project",
+    "Lifeline",
+    "OCHA ROSEA",
+    "World Vision",
+    "Living Water International",
+    "Aquaya",
+    "Stanford University and International Lifeline Fund",
+    "UNHCR",
+    "charity: water",
+    "International Lifeline Fund",
+    "Drop in the Bucket",
+    "WaterAid UK",
+    "YouthMappers Gulu",
+    "Water4",
+    "WaterAid"
+  ],
+  "n_sources_reporting_100pct_broken": 17,
+  "negative_class_composition": {
+    "rows": 63615,
+    "levels": {
+      "Functional, needs repair": 61824,
+      "Functional, not in use": 1791
+    },
+    "needs_repair_share_of_negative_pct": 97.18,
+    "plain_functional_rows": 0,
+    "finding": "no plain 'Functional' level exists in this census, so the contrast being modelled is total failure versus degraded-but-working, not failure versus healthy"
+  },
+  "alternative_target": {
+    "column": "is_broken_or_unused",
+    "definition": "is_broken OR status_clean == 'Functional, not in use'",
+    "rows": 15224,
+    "pct": 19.76,
+    "why": "'not in use' is a failure to the community and not to an engineer; the disagreement is tested in train_stat.py rather than settled by assertion"
+  },
+  "target_definition": {
+    "derived_from": "status_clean",
+    "broken_levels": [
+      "Abandoned/Decommissioned",
+      "Non-Functional",
+      "Non-Functional, dry season"
+    ],
+    "functional_levels": [
+      "Functional",
+      "Functional, needs repair",
+      "Functional, not in use"
+    ],
+    "broken_rows": 13433,
+    "broken_pct": 17.43,
+    "broken_pct_if_status_id_used": 17.43,
+    "rows_where_encodings_disagree": 0,
+    "crosstab_status_clean_by_status_id": {
+      "Functional, needs repair": {
+        "No": 0,
+        "Yes": 61824
+      },
+      "Functional, not in use": {
+        "No": 0,
+        "Yes": 1791
+      },
+      "Non-Functional": {
+        "No": 13433,
+        "Yes": 0
+      }
+    }
+  },
+  "validity_checks": {
+    "install_year_missing": 4676,
+    "install_year_future": 0,
+    "install_year_future_values": [],
+    "install_year_before_1900": 0,
+    "coordinates_outside_uganda": 0,
+    "negative_distances": 0,
+    "duplicate_wpdx_id": 0,
+    "target_missing": 0
+  },
+  "dropped_too_sparse": [
+    "subjective_quality"
+  ],
+  "missing_pct_after": {
+    "wpdx_id": 0.0,
+    "row_id": 0.0,
+    "report_date": 0.0,
+    "location_id": 0.0,
+    "status_id": 0.0,
+    "status_clean": 0.0,
+    "status": 0.0,
+    "clean_adm1": 0.0,
+    "clean_adm2": 0.0,
+    "clean_adm3": 0.0,
+    "lat_deg": 0.0,
+    "lon_deg": 0.0,
+    "is_urban": 0.0,
+    "water_source_clean": 0.0,
+    "water_tech_clean": 0.0,
+    "install_year": 6.1,
+    "management_clean": 0.0,
+    "pay": 62.9,
+    "distance_to_city": 0.0,
+    "distance_to_town": 0.0,
+    "distance_to_primary": 0.0,
+    "distance_to_tertiary": 0.0,
+    "cluster_size": 0.0,
+    "publisher_flagged_duplicate": 0.0,
+    "is_broken": 0.0,
+    "is_broken_or_unused": 0.0,
+    "install_year_invalid": 0.0,
+    "install_year_clean": 6.1,
+    "fee_committee": 0.0
+  },
+  "failed_merge_check": {
+    "districts": 134,
+    "districts_mapping_to_more_than_one_region": 0,
+    "offending_districts": [],
+    "rows_before": 77048,
+    "rows_after": 77048,
+    "rows_with_no_region": 0,
+    "passed": true
+  },
+  "age_alignment": {
+    "planning_reference_year": 2026,
+    "report_year_min": 2010,
+    "report_year_max": 2015,
+    "mean_age_today": 24.818590062455094,
+    "mean_age_at_report": 9.06067263582601,
+    "mean_overstatement_years": 15.757917426629083,
+    "overstatement_spread_years": 0.7822306428632676,
+    "rows_with_impossible_age_at_report": 0,
+    "note": "age_at_report is the modelling variable; age_years is what deployment supplies. The gap is not constant across rows, which is why the distinction matters."
+  },
+  "supply_type": {
+    "reason": "water_tech_clean and water_source_clean are near-deterministic functions of each other; modelling both produced VIFs of 318 and two offsetting coefficients for one physical fact",
+    "levels": {
+      "Hand pump": 24574,
+      "Protected well": 23690,
+      "Rainwater harvesting": 14081,
+      "Piped tapstand": 13880,
+      "Piped kiosk": 823
+    },
+    "rows_contradicting_the_pattern": 158,
+    "originals_kept": [
+      "water_tech_clean",
+      "water_source_clean"
+    ],
+    "note": "the two originals are kept in the frame because the EDA hypothesis H2 is stated about water technology; the MODELS use supply_type"
+  },
+  "feature_groups": {
+    "age": [
+      "age_at_report",
+      "age_years",
+      "age_missing",
+      "age_decade",
+      "age_at_report_decade"
+    ],
+    "technology": [
+      "supply_type",
+      "water_source_clean",
+      "water_tech_clean"
+    ],
+    "management": [
+      "management_clean",
+      "fee_committee"
+    ],
+    "accessibility": [
+      "log_distance_to_city",
+      "log_distance_to_town",
+      "log_distance_to_primary",
+      "log_distance_to_tertiary"
+    ],
+    "context": [
+      "is_urban_flag",
+      "cluster_size_num"
+    ]
+  },
+  "n_engineered_features": 16,
+  "leaky_columns_dropped": [
+    "status",
+    "status_clean",
+    "status_id",
+    "row_id"
+  ],
+  "final_rows": 77048,
+  "final_columns": 39,
+  "target": "is_broken",
+  "class_balance_pct": {
+    "broken": 17.43,
+    "functional": 82.57
+  },
+  "districts": 134,
+  "regions": 4,
+  "stages": [
+    {
+      "stage": 0,
+      "name": "raw as collected",
+      "rows": 97285,
+      "columns": 29
+    },
+    {
+      "stage": 1,
+      "name": "scoped to the census",
+      "rows": 77048,
+      "columns": 29,
+      "excluded_rows": 20237,
+      "census_source": "Ministry of Water and Environment, Uganda",
+      "note": "17 of 26 sources report EXACTLY 100% non-functional: they are repair target lists, not surveys.\nPooling them would make `source` the strongest predictor and the model useless in deployment,\nbecause a point the officer wants to rank has no filer. Excluded: 20,237 rows."
+    },
+    {
+      "stage": 2,
+      "name": "deduplicated on wpdx_id",
+      "rows": 77048,
+      "columns": 25,
+      "removed": 0,
+      "constant_columns_dropped": [
+        "source",
+        "dataset_title",
+        "is_latest",
+        "is_duplicate",
+        "facility_type"
+      ],
+      "publisher_flagged_duplicates": 188,
+      "note": "`is_latest` was True for every row, so it carries no information and is dropped with the other 5 constant columns.\n188 rows carry the publisher's own duplicate flag; that flag is KEPT as a column so the sensitivity\nanalysis can refit without them. Removed 0 same-id rows, keeping the most recent report."
+    },
+    {
+      "stage": 3,
+      "name": "target defined from status_clean",
+      "rows": 77048,
+      "columns": 27,
+      "broken_pct": 17.43,
+      "encoding_disagreement": 0,
+      "note": "broken = 13,433 (17.43%). Using status_id instead would give 17.43%.\nThe two encodings disagree on 0 rows. `Functional, needs repair` stays NEGATIVE: it is 97.2% of the negative class, and there is no plain `Functional`\nlevel in this census at all - so the contrast modelled is total failure vs degraded-but-working, not failure vs healthy.\nCalling needs-repair broken would make the target 97.7% positive and answer a maintenance question rather than 'is water coming out today'.\nThe alternative that CAN be tested is `is_broken_or_unused` (19.76%), built here and refitted in train_stat.py."
+    },
+    {
+      "stage": 4,
+      "name": "validity checks",
+      "rows": 77048,
+      "columns": 29,
+      "removed_outside_uganda": 0,
+      "note": "install_year: 4,676 missing, 0 impossible [] -> FLAGGED, not clipped.\n0 rows fell outside Uganda's bounding box and are removed: a coordinate error cannot be flagged\nand still used, because every accessibility feature derives from it. 0 negative distances."
+    },
+    {
+      "stage": 5,
+      "name": "missingness handled",
+      "rows": 77048,
+      "columns": 29,
+      "dropped_sparse": [
+        "subjective_quality"
+      ],
+      "note": "Dropped as unusably sparse (<10% present): ['subjective_quality'].\n`water_tech_clean`, `management_clean`, `water_source_clean` and the collapsed `pay_class` get an explicit 'Unknown' level\nrather than losing the rows: whether a surveyor recorded the tariff is itself informative, and dropping those rows\nwould discard two-thirds of the census."
+    },
+    {
+      "stage": 6,
+      "name": "failed-merge check passed",
+      "rows": 77048,
+      "columns": 29,
+      "note": "134 districts, each mapping to exactly one region; row count unchanged by the join and no row lost its region."
+    },
+    {
+      "stage": 7,
+      "name": "features engineered in five groups",
+      "rows": 77048,
+      "columns": 43,
+      "groups": {
+        "age": 5,
+        "technology": 3,
+        "management": 2,
+        "accessibility": 4,
+        "context": 2
+      },
+      "note": "16 features in 5 groups, so the ablation can remove GROUPS rather than columns.\nDistances are log1p-transformed: the raw scale runs from metres to 50 km and the effect of the first kilometre is not the\neffect of the fiftieth. NOTE: the district failure rate is deliberately NOT built here - it would encode the hold-out's\nanswer. It is computed inside the pipeline on training districts only."
+    },
+    {
+      "stage": 8,
+      "name": "leakage columns dropped",
+      "rows": 77048,
+      "columns": 39,
+      "dropped": [
+        "status",
+        "status_clean",
+        "status_id",
+        "row_id"
+      ],
+      "note": "Dropped 4: status, status_clean, status_id, row_id.\n`status`, `status_clean` and `status_id` are three encodings of the target; `report_date` stays for the explanatory model only\nand is excluded from the predictive one, because a point the officer has never surveyed has no report date."
+    }
+  ],
+  "generated_at_utc": "2026-12-09T13:27:05.158922+00:00",
+  "plausible_survey_sources_for_sensitivity": [
+    "The Water Trust",
+    "Water For People",
+    "Water for People",
+    "IRC",
+    "YouthMappers Gulu Chapter",
+    "CARE-Uganda-Otuke"
+  ]
+}

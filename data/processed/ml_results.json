@@ -1,0 +1,604 @@
+{
+  "generated_at_utc": "2026-12-09T14:20:42.890460+00:00",
+  "random_seed": 7,
+  "access": "B35874_B36078",
+  "split": {
+    "holdout_district_pct": 20.0,
+    "n_districts_total": 134,
+    "n_districts_holdout": 27,
+    "holdout_districts": [
+      "Agago",
+      "Bulambuli",
+      "Buvuma",
+      "Kaberamaido",
+      "Kakumiro",
+      "Kalangala",
+      "Kanungu",
+      "Karenga",
+      "Kassanda",
+      "Katakwi",
+      "Kayunga",
+      "Kiboga",
+      "Kisoro",
+      "Kotido",
+      "Kween",
+      "Kyankwanzi",
+      "Kyegegwa",
+      "Kyotera",
+      "Masindi",
+      "Mayuge",
+      "Mitooma",
+      "Mubende",
+      "Namutumba",
+      "Napak",
+      "Otuke",
+      "Tororo",
+      "Wakiso"
+    ],
+    "rows_train": 64987,
+    "rows_holdout": 12061,
+    "failure_rate_train_pct": 17.51,
+    "failure_rate_holdout_pct": 17.02
+  },
+  "features": {
+    "groups": {
+      "age": [
+        "age_at_report",
+        "age_missing"
+      ],
+      "technology": [
+        "supply_type"
+      ],
+      "management": [
+        "management_clean",
+        "fee_committee"
+      ],
+      "accessibility": [
+        "log_distance_to_city",
+        "log_distance_to_town",
+        "log_distance_to_primary",
+        "log_distance_to_tertiary"
+      ],
+      "geography": [
+        "clean_adm1"
+      ],
+      "context": [
+        "is_urban_flag",
+        "cluster_size_num"
+      ]
+    },
+    "n_features": 12,
+    "numeric": [
+      "age_at_report",
+      "age_missing",
+      "log_distance_to_city",
+      "log_distance_to_town",
+      "log_distance_to_primary",
+      "log_distance_to_tertiary",
+      "is_urban_flag",
+      "cluster_size_num"
+    ],
+    "categorical": [
+      "supply_type",
+      "management_clean",
+      "fee_committee",
+      "clean_adm1"
+    ]
+  },
+  "metric": {
+    "metric": "average_precision (PR-AUC)",
+    "prevalence": 0.17511,
+    "majority_class_accuracy_pct": 82.49,
+    "cost_ratio_fn_to_fp": 5.0
+  },
+  "four_techniques_kept_distinct": {
+    "sensitivity_analysis": "assumptions varied - in train_stat.py, nine variants plus a target-definition test",
+    "ablation": "information removed by group - section 5 here",
+    "feature_importance": "contribution ranked by permutation on held-out districts - section 6 here",
+    "explainability": "how one prediction formed - section 6 here, and it is not SHAP"
+  },
+  "imbalance_strategy": {
+    "comparison": [
+      {
+        "model": "penalised_logistic",
+        "class_weight": "none",
+        "cv_pr_auc": 0.31053,
+        "holdout_pr_auc": 0.31045,
+        "holdout_brier": 0.13197,
+        "mean_predicted_probability": 0.18018
+      },
+      {
+        "model": "hist_gradient_boosting",
+        "class_weight": "none",
+        "cv_pr_auc": 0.35745,
+        "holdout_pr_auc": 0.37232,
+        "holdout_brier": 0.12648,
+        "mean_predicted_probability": 0.18132
+      },
+      {
+        "model": "penalised_logistic",
+        "class_weight": "balanced",
+        "cv_pr_auc": 0.30823,
+        "holdout_pr_auc": 0.30827,
+        "holdout_brier": 0.22738,
+        "mean_predicted_probability": 0.4685
+      },
+      {
+        "model": "hist_gradient_boosting",
+        "class_weight": "balanced",
+        "cv_pr_auc": 0.35954,
+        "holdout_pr_auc": 0.36621,
+        "holdout_brier": 0.20261,
+        "mean_predicted_probability": 0.42674
+      }
+    ],
+    "holdout_failure_rate": 0.17022,
+    "decision": "no class weighting; imbalance handled by a cost-sensitive threshold on calibrated probabilities",
+    "reason": "re-weighting changes what is fitted and decalibrates the probability, while barely changing the ranking that PR-AUC measures"
+  },
+  "feature_selection": {
+    "filter_method": "mutual_info_classif",
+    "why_mi_over_correlation": "correlation assumes a monotone linear relationship; MI does not, and the tree models that follow can fit either",
+    "mutual_information": {
+      "cat__fee_committee_no_record": 0.02372,
+      "cat__fee_committee_fee_committee": 0.018602,
+      "num__age_at_report": 0.012336,
+      "cat__management_clean_Community Management": 0.01038,
+      "num__cluster_size_num": 0.009654,
+      "cat__management_clean_Private Operator/Delegated Management": 0.007209,
+      "cat__clean_adm1_Northern": 0.004674,
+      "cat__supply_type_Protected well": 0.004516,
+      "num__log_distance_to_city": 0.004486,
+      "cat__clean_adm1_Western": 0.004282,
+      "cat__supply_type_Hand pump": 0.004214,
+      "num__log_distance_to_primary": 0.003801,
+      "cat__management_clean_Other Institutional Management": 0.003391,
+      "cat__clean_adm1_Central": 0.00311,
+      "cat__clean_adm1_Eastern": 0.002981,
+      "num__log_distance_to_tertiary": 0.002888,
+      "num__is_urban_flag": 0.001714,
+      "cat__supply_type_Piped tapstand": 0.001482,
+      "num__log_distance_to_town": 0.001461,
+      "cat__supply_type_Rainwater harvesting": 0.001175,
+      "cat__supply_type_Piped kiosk": 0.000795,
+      "num__age_missing": 3.7e-05,
+      "cat__management_clean_Other": 0.0
+    },
+    "embedded_method": "SelectFromModel(RandomForest, threshold=median)",
+    "cv_pr_auc_all_features": 0.35745,
+    "cv_pr_auc_selected": 0.34588,
+    "relative_change_pct": -3.24,
+    "verdict": "keep every feature",
+    "n_encoded_features": 23
+  },
+  "hyperparameter_optimisation": {
+    "search": "RandomizedSearchCV",
+    "n_iter": 25,
+    "cv": "GroupKFold(5) by clean_adm2",
+    "scoring": "average_precision",
+    "results": [
+      {
+        "model": "penalised_logistic",
+        "cv_pr_auc_default": 0.31053,
+        "cv_pr_auc_tuned": 0.31496,
+        "gain_pct": 1.43,
+        "best_params": {
+          "solver": "liblinear",
+          "penalty": "l1",
+          "C": 0.003
+        },
+        "n_candidates": 25,
+        "seconds": 142.4
+      },
+      {
+        "model": "decision_tree",
+        "cv_pr_auc_default": 0.20249,
+        "cv_pr_auc_tuned": 0.34081,
+        "gain_pct": 68.31,
+        "best_params": {
+          "min_samples_leaf": 500,
+          "max_depth": 8,
+          "criterion": "entropy"
+        },
+        "n_candidates": 25,
+        "seconds": 54.4
+      },
+      {
+        "model": "random_forest",
+        "cv_pr_auc_default": 0.35066,
+        "cv_pr_auc_tuned": 0.37274,
+        "gain_pct": 6.3,
+        "best_params": {
+          "n_estimators": 150,
+          "min_samples_leaf": 20,
+          "max_features": "sqrt",
+          "max_depth": 16
+        },
+        "n_candidates": 25,
+        "seconds": 1608.1
+      },
+      {
+        "model": "hist_gradient_boosting",
+        "cv_pr_auc_default": 0.35745,
+        "cv_pr_auc_tuned": 0.36456,
+        "gain_pct": 1.99,
+        "best_params": {
+          "min_samples_leaf": 50,
+          "max_leaf_nodes": 31,
+          "max_iter": 150,
+          "learning_rate": 0.05,
+          "l2_regularization": 10.0
+        },
+        "n_candidates": 25,
+        "seconds": 230.9
+      }
+    ]
+  },
+  "ablation": {
+    "what_this_is": "information removed by group and the model refitted; not feature importance",
+    "best_model": "random_forest",
+    "rows": [
+      {
+        "removed": "nothing (all groups)",
+        "n_features": 12,
+        "cv_pr_auc": 0.37274,
+        "cv_sd": 0.03598,
+        "holdout_pr_auc": 0.37748,
+        "holdout_recall_at_capacity_pct": 24.84
+      },
+      {
+        "removed": "age",
+        "n_features": 10,
+        "cv_pr_auc": 0.35188,
+        "cv_sd": 0.03641,
+        "holdout_pr_auc": 0.34423,
+        "holdout_recall_at_capacity_pct": 23.72,
+        "cv_delta_pct": -5.6
+      },
+      {
+        "removed": "technology",
+        "n_features": 11,
+        "cv_pr_auc": 0.31857,
+        "cv_sd": 0.0284,
+        "holdout_pr_auc": 0.32714,
+        "holdout_recall_at_capacity_pct": 21.33,
+        "cv_delta_pct": -14.53
+      },
+      {
+        "removed": "management",
+        "n_features": 10,
+        "cv_pr_auc": 0.31439,
+        "cv_sd": 0.03832,
+        "holdout_pr_auc": 0.2932,
+        "holdout_recall_at_capacity_pct": 19.87,
+        "cv_delta_pct": -15.65
+      },
+      {
+        "removed": "accessibility",
+        "n_features": 8,
+        "cv_pr_auc": 0.37207,
+        "cv_sd": 0.03446,
+        "holdout_pr_auc": 0.38019,
+        "holdout_recall_at_capacity_pct": 26.06,
+        "cv_delta_pct": -0.18
+      },
+      {
+        "removed": "geography",
+        "n_features": 11,
+        "cv_pr_auc": 0.33674,
+        "cv_sd": 0.02862,
+        "holdout_pr_auc": 0.32357,
+        "holdout_recall_at_capacity_pct": 21.77,
+        "cv_delta_pct": -9.66
+      },
+      {
+        "removed": "context",
+        "n_features": 10,
+        "cv_pr_auc": 0.37254,
+        "cv_sd": 0.03539,
+        "holdout_pr_auc": 0.37589,
+        "holdout_recall_at_capacity_pct": 24.55,
+        "cv_delta_pct": -0.05
+      }
+    ],
+    "most_load_bearing": "management",
+    "most_load_bearing_delta_pct": -15.65,
+    "least_load_bearing": "context",
+    "least_load_bearing_delta_pct": -0.05,
+    "reading": "Dropping context from the next survey round would cost only 0.1% of PR-AUC, so that questionnaire section could be shortened."
+  },
+  "importance_and_explainability": {
+    "permutation_importance": {
+      "what_this_is": "contribution to out-of-district generalisation",
+      "why_not_impurity": "impurity importance favours high-cardinality inputs; age has 80 distinct values and fee_committee has 2",
+      "measured_on": "held-out districts",
+      "n_repeats": 10,
+      "rows": [
+        {
+          "feature": "fee_committee",
+          "drop_in_pr_auc": 0.138825,
+          "sd": 0.004145
+        },
+        {
+          "feature": "supply_type",
+          "drop_in_pr_auc": 0.095054,
+          "sd": 0.00377
+        },
+        {
+          "feature": "clean_adm1",
+          "drop_in_pr_auc": 0.084169,
+          "sd": 0.005818
+        },
+        {
+          "feature": "age_at_report",
+          "drop_in_pr_auc": 0.055796,
+          "sd": 0.003452
+        },
+        {
+          "feature": "log_distance_to_city",
+          "drop_in_pr_auc": 0.01286,
+          "sd": 0.001549
+        },
+        {
+          "feature": "management_clean",
+          "drop_in_pr_auc": 0.011757,
+          "sd": 0.002402
+        },
+        {
+          "feature": "log_distance_to_town",
+          "drop_in_pr_auc": 0.004836,
+          "sd": 0.00199
+        },
+        {
+          "feature": "log_distance_to_tertiary",
+          "drop_in_pr_auc": 0.001835,
+          "sd": 0.00213
+        },
+        {
+          "feature": "age_missing",
+          "drop_in_pr_auc": 0.000751,
+          "sd": 0.000399
+        },
+        {
+          "feature": "is_urban_flag",
+          "drop_in_pr_auc": 0.000613,
+          "sd": 0.000635
+        },
+        {
+          "feature": "cluster_size_num",
+          "drop_in_pr_auc": 0.000469,
+          "sd": 0.000198
+        },
+        {
+          "feature": "log_distance_to_primary",
+          "drop_in_pr_auc": -0.001001,
+          "sd": 0.0016
+        }
+      ]
+    },
+    "partial_dependence_age": {
+      "what_this_is": "the shape of the fitted relationship",
+      "grid": [
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN
+      ],
+      "risk": [
+        0.20899,
+        0.20899,
+        0.20899,
+        0.20899,
+        0.20899,
+        0.20899,
+        0.20899,
+        0.20899,
+        0.20899,
+        0.20899,
+        0.20899,
+        0.20899
+      ],
+      "monotone_increasing": true
+    },
+    "local_explanation": {
+      "what_this_is": "how ONE prediction formed, by substituting each feature with the training-typical value",
+      "what_this_is_not": "not SHAP. With correlated features the contributions do not sum to the prediction, so they are directional reasons rather than an exact decomposition",
+      "predicted_risk": 0.09608,
+      "contributions": [
+        {
+          "feature": "fee_committee",
+          "value": "fee_committee",
+          "typical": "no_record",
+          "risk_without_it": 0.17092,
+          "attributable": -0.07483
+        },
+        {
+          "feature": "age_at_report",
+          "value": "1.0",
+          "typical": "7.0",
+          "risk_without_it": 0.13091,
+          "attributable": -0.03483
+        },
+        {
+          "feature": "log_distance_to_primary",
+          "value": "5.008143711406519",
+          "typical": "9.369373860793345",
+          "risk_without_it": 0.0742,
+          "attributable": 0.02188
+        },
+        {
+          "feature": "log_distance_to_tertiary",
+          "value": "4.12101293461887",
+          "typical": "7.3728418633558634",
+          "risk_without_it": 0.07536,
+          "attributable": 0.02072
+        },
+        {
+          "feature": "supply_type",
+          "value": "Piped tapstand",
+          "typical": "Protected well",
+          "risk_without_it": 0.08526,
+          "attributable": 0.01082
+        },
+        {
+          "feature": "log_distance_to_city",
+          "value": "9.375418073545921",
+          "typical": "10.511390018157659",
+          "risk_without_it": 0.09064,
+          "attributable": 0.00544
+        },
+        {
+          "feature": "is_urban_flag",
+          "value": "1.0",
+          "typical": "0.0",
+          "risk_without_it": 0.09929,
+          "attributable": -0.00321
+        },
+        {
+          "feature": "clean_adm1",
+          "value": "Central",
+          "typical": "Western",
+          "risk_without_it": 0.09765,
+          "attributable": -0.00157
+        },
+        {
+          "feature": "log_distance_to_town",
+          "value": "8.968960404523404",
+          "typical": "9.516219771656235",
+          "risk_without_it": 0.09498,
+          "attributable": 0.0011
+        },
+        {
+          "feature": "age_missing",
+          "value": "0.0",
+          "typical": "0.0",
+          "risk_without_it": 0.09608,
+          "attributable": 0.0
+        },
+        {
+          "feature": "management_clean",
+          "value": "Community Management",
+          "typical": "Community Management",
+          "risk_without_it": 0.09608,
+          "attributable": 0.0
+        },
+        {
+          "feature": "cluster_size_num",
+          "value": "1",
+          "typical": "1.0",
+          "risk_without_it": 0.09608,
+          "attributable": 0.0
+        }
+      ]
+    }
+  },
+  "final_comparison": {
+    "scoreboard": [
+      {
+        "model": "random_forest",
+        "pr_auc": 0.37748,
+        "roc_auc": 0.72533,
+        "brier": 0.1261,
+        "recall_at_capacity_pct": 24.84,
+        "precision_at_capacity_pct": 41.8
+      },
+      {
+        "model": "hist_gradient_boosting",
+        "pr_auc": 0.36539,
+        "roc_auc": 0.72283,
+        "brier": 0.12691,
+        "recall_at_capacity_pct": 24.55,
+        "precision_at_capacity_pct": 41.31
+      },
+      {
+        "model": "decision_tree",
+        "pr_auc": 0.35433,
+        "roc_auc": 0.69785,
+        "brier": 0.12761,
+        "recall_at_capacity_pct": 24.89,
+        "precision_at_capacity_pct": 41.89
+      },
+      {
+        "model": "binomial GLM (Milestone 2)",
+        "pr_auc": 0.3116,
+        "roc_auc": 0.6875,
+        "brier": 0.132,
+        "recall_at_capacity_pct": 21.58,
+        "precision_at_capacity_pct": 36.31
+      },
+      {
+        "model": "penalised_logistic",
+        "pr_auc": 0.31091,
+        "roc_auc": 0.68749,
+        "brier": 0.13228,
+        "recall_at_capacity_pct": 22.02,
+        "precision_at_capacity_pct": 37.05
+      },
+      {
+        "model": "oldest first (no model)",
+        "pr_auc": 0.21753,
+        "roc_auc": 0.58724,
+        "brier": NaN,
+        "recall_at_capacity_pct": 14.52,
+        "precision_at_capacity_pct": 24.43
+      }
+    ],
+    "highest_pr_auc": "random_forest",
+    "margin_over_glm_pct": 21.14,
+    "recommended": "random_forest",
+    "decision_rule": "deploy an ML model only if it beats the GLM by >5% PR-AUC, the approximate fold-to-fold spread of the grouped CV"
+  },
+  "operating_point": {
+    "model": "random_forest",
+    "capacity": {
+      "capacity_pct": 10.0,
+      "n_visited": 1220,
+      "n_broken_found": 510,
+      "n_broken_total": 2053,
+      "precision_pct": 41.8,
+      "recall_pct": 24.84
+    },
+    "cost_threshold": {
+      "cost_ratio_fn_to_fp": 5.0,
+      "optimal_threshold": 0.205,
+      "cost_at_optimal": 6748.0,
+      "cost_at_half": 9395.0,
+      "cost_saved_vs_half_pct": 28.17,
+      "precision_at_optimal_pct": 29.34,
+      "recall_at_optimal_pct": 66.1,
+      "share_flagged_pct": 38.35
+    }
+  },
+  "deployment_reflection": {
+    "serving": "A ranked list, not a probability. The office receives a monthly CSV of its own points ordered by risk, with the top 10% flagged - which is the crew's actual capacity. The Streamlit prototype in app/ is the review interface, not the delivery mechanism.",
+    "what_would_break_first": "The census is 2010-2015. Every point in it is now 11-16 years older than when its status was recorded, which is outside the age range the model was fitted on for most of the sample. The model is a prior over asset types and management arrangements, not a current risk score, and it must be refitted against the district's own inspection results before its second year.",
+    "monitoring": [
+      "Hit rate of dispatched crews against the predicted rate, by district and by month. A sustained fall below the hold-out precision of the operating point is the signal to retrain.",
+      "The share of scored points whose supply type or management level was unseen in training. stat_model.py counts these per batch; a rise means the frame has moved and the odds ratios no longer describe the population being scored.",
+      "Calibration drift: predicted versus observed failure rate per decile, monthly. The Brier score is the headline but the decile table says where it broke.",
+      "Coverage: the number of districts with no inspection feedback at all. These are where the model is least tested and most trusted, which is the dangerous combination."
+    ],
+    "feedback_loop_hazard": "The most serious risk is not technical. If crews are sent only where the model predicts failure, repairs are observed only there, and the next training set is a record of where the model looked rather than where points break. The control is to hold back a randomly chosen share of each cycle's capacity - 10% is enough - and dispatch it independently of the score, so the feedback data retains a part that the model did not choose.",
+    "fairness": "Districts with sparse survey coverage get weaker predictions, and those are poorer and more remote districts. A ranking used to allocate a national repair budget would therefore send money where the data is best. Capacity is defined per district in this project precisely to prevent that: each district ranks its own points, so data quality cannot move resources between them.",
+    "human_in_the_loop": "The officer must be able to override, and the override must be recorded with a reason. Those records are the only training data that will ever contain the local knowledge the model lacks.",
+    "cost_of_being_wrong": "The operating threshold assumes a false negative costs 5 times a false positive. That ratio is a policy choice, not a measurement, and it belongs in config.py where the district can change it and re-run rather than buried in a default of 0.5.",
+    "what_is_deployed": "random_forest",
+    "decision_rule_applied": "deploy an ML model only if it beats the GLM by >5% PR-AUC, the approximate fold-to-fold spread of the grouped CV",
+    "explanatory_model_retained": "the binomial GLM stays in the submission for the odds ratios the district argues policy with, whichever model ranks the work list",
+    "calibration_decision": "no class weighting; imbalance handled by a cost-sensitive threshold on calibrated probabilities"
+  },
+  "limitations": [
+    "Every model here shares the GLM's blind spot: the outcome is a status at one moment. None of them can estimate a time to failure, which is the quantity a maintenance schedule really wants.",
+    "The tuning budget was 25 draws per model on grouped folds. A larger budget would move the scores by less than the fold-to-fold spread, but that is an argument from experience rather than something this project measured.",
+    "Permutation importance is unreliable when features are correlated, and the four distance variables are. They should be read as one accessibility block, which is how the ablation treats them.",
+    "The local explanation substitutes one feature at a time and so cannot represent interactions. The management x age interaction that Milestone 2 found significant is exactly the kind of thing it will mis-attribute."
+  ]
+}
